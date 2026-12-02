@@ -8,9 +8,9 @@
     "whatsapp_affichage": "+237 698 639 717"
   },
   "prix": {
-    "depart": 30,
+    "depart": 32,
     "increment": 20,
-    "final": 490,
+    "final": 192,
     "ventes_par_palier": 10
   },
   "videos": {
