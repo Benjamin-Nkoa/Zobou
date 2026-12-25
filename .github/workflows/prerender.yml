@@ -1,0 +1,33 @@
+name: Mettre la page à jour
+
+on:
+  push:
+    branches: [main]
+    paths: [config.json, prerender.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 prerender.py
+      - name: Enregistrer index.html s'il a changé
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Rien à changer"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Page mise à jour depuis config.json" index.html
+            git push
+          fi
