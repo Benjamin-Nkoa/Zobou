@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-page-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zobou: trading journal for Windows</title>
+<meta name="description" content="Zobou is a trading journal for Windows. It applies your risk rules for you and works offline.">
+<link rel="canonical" href="https://zobou-mcko.kennhosting.app/en/">
+<link rel="alternate" hreflang="fr" href="https://zobou-mcko.kennhosting.app/">
+<link rel="alternate" hreflang="en" href="https://zobou-mcko.kennhosting.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://zobou-mcko.kennhosting.app/">
+<meta property="og:title" content="Zobou: trading journal for Windows">
+<meta property="og:description" content="Zobou is a trading journal for Windows. It applies your risk rules for you and works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zobou-mcko.kennhosting.app/en/">
+<meta property="og:image" content="https://zobou-mcko.kennhosting.app/screenshots/01-tableau-de-bord.png">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../assets/zobou-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F1EA;--surface:#FBFAF6;--alt:#ECE7DB;--line:#DDD7CA;--line-hi:#C9C2B2;--text:#1C1C1E;--soft:#5E5A52;--muted:#5E5A52;--on-ink:#F4F1EA;--no:#B3261E;--nav-bg:rgba(244,241,234,.94);
+--display:'Newsreader',Georgia,'Times New Roman',serif;--body:'Inter','Segoe UI',system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#15140F;--surface:#1D1B16;--alt:#191812;--line:#37342B;--line-hi:#4A463B;--text:#F1EDE3;--soft:#A9A396;--muted:#A9A396;--on-ink:#15140F;--nav-bg:rgba(21,20,15,.94);color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--text);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{border-top:1px solid var(--line)}
+section.alt{background:var(--alt)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{letter-spacing:-.02em}
+h3{font-size:23px;line-height:1.2}
+p{margin:0}
+.sec-head h2{border-bottom:2px solid var(--text);padding-bottom:10px}
+.label,.tier{font:600 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:19px;color:var(--soft);max-width:680px}
+.lead strong{color:var(--text);font-weight:600}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:17px;padding:14px 28px;border-radius:999px;background:var(--text);color:var(--on-ink);border:1px solid var(--text);text-align:center;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--soft);border-color:var(--soft);color:var(--on-ink)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--text);font-weight:500}
+.btn.ghost:hover{background:var(--alt);color:var(--text);border-color:var(--text)}
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:600;font-size:25px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px;border-radius:8px;box-shadow:0 0 0 1px var(--line-hi)}
+.nav-links{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.lang-switch{display:flex;border:1px solid var(--line-hi);border-radius:999px;overflow:hidden}
+.lang-btn{font:600 12px var(--body);letter-spacing:.08em;padding:7px 13px;background:transparent;color:var(--muted);border:0;cursor:pointer}
+.lang-btn.active{background:var(--text);color:var(--on-ink)}
+.lang-btn:not(.active):hover{color:var(--text)}
+.price-note{border:1px solid var(--line);border-left:3px solid var(--text);background:var(--surface);border-radius:12px;padding:16px 22px;max-width:520px;color:var(--soft);font-size:16px;display:flex;flex-direction:column;gap:4px}
+.price-note .now{font-size:20px;color:var(--text)}
+.price-note strong{color:var(--text)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--text);padding-top:16px;color:var(--soft);font-size:16px}
+.steps li::before{content:"ÉTAPE " counter(s);display:block;margin-bottom:8px;font:600 12px/1.3 var(--body);letter-spacing:.08em;color:var(--muted)}
+html[lang="en"] .steps li::before{content:"STEP " counter(s)}
+.steps li strong{color:var(--text)}
+code,.mono{font-family:var(--mono);font-size:.9em;background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12}
+h1{font-size:clamp(42px,6.6vw,74px);line-height:1.03}
+.challenge-bar{display:block;background:var(--text);color:var(--on-ink);text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px}.challenge-bar:hover{background:var(--soft);color:var(--on-ink)}.challenge-bar:focus-visible{outline-offset:-4px;outline-color:var(--on-ink)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{padding:9px 18px;font-size:15px}
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:420px){.nav-cta{display:none}}
+#haut{padding:72px 0 56px;border-top:0}
+.hero-copy{max-width:800px;display:flex;flex-direction:column;gap:24px}
+.shot{border:1px solid var(--line-hi);border-radius:14px;overflow:hidden;background:var(--surface)}
+.hero-shot{margin-top:48px}
+.scroll-x{overflow-x:auto}.scroll-x>div{min-width:760px}
+.video-grid{display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-top:8px}.video-grid>*{min-width:0}
+.video-copy{flex:1 1 100%;max-width:760px;display:flex;flex-direction:column;gap:16px}.video-copy p{color:var(--soft)}
+.player{flex:1 1 100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line-hi);background:#000}.player iframe{display:block;width:100%;height:100%;border:0}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--line-hi) transparent;outline-offset:4px}
+.slide{flex:0 0 min(88%,900px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.frame{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line-hi);border-radius:14px;overflow:hidden}.frame img{width:100%;height:100%;object-fit:contain}
+figcaption{color:var(--text);font-size:17px;font-weight:500;line-height:1.45;max-width:62ch}
+.hero-cap{margin-top:14px}
+.car-ctl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-hi);background:transparent;color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.car-btn:hover:not(:disabled){border-color:var(--text);background:var(--alt)}.car-btn:disabled{opacity:.35;cursor:default}
+#count{color:var(--muted);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--soft);font-size:16px}.card ul li::marker{color:var(--text)}
+.notes{display:flex;flex-direction:column;gap:18px;max-width:820px;color:var(--soft);font-size:16px}.notes strong{color:var(--text)}
+.quote{border-left:3px solid var(--line-hi);padding-left:16px;color:var(--muted)}
+.price-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.price-grid>*{min-width:0}
+.price-card{flex:1 1 340px;background:var(--surface);border:2px solid var(--text);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.price-card .big{font-family:var(--display);font-weight:600;font-size:76px;line-height:1;letter-spacing:-.02em}
+.price-card .big small{font-family:var(--body);font-weight:400;font-size:16px;color:var(--muted);letter-spacing:0;margin-left:8px}
+.price-side{flex:1 1 360px;display:flex;flex-direction:column;gap:24px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--text)}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+.bullets{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft);font-size:16px}.bullets li::marker{color:var(--text)}
+.contact-list{display:flex;flex-direction:column;gap:12px;color:var(--soft);font-size:17px;overflow-wrap:anywhere}.contact-list strong{color:var(--text)}
+@media(max-width:560px){section{padding:56px 0}.price-card .big{font-size:58px}.card{padding:22px}}
+#faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+#faq summary{cursor:pointer;font-weight:600}
+a.lang-btn{text-decoration:none;display:inline-block}
+</style>
+<style>body.loading{visibility:hidden}</style>
+</head>
+<body class="loading">
+
+<a class="challenge-bar" href="../challenge.html"><span data-fr="Nouveau : ta discipline peut te valoir un challenge prop firm de 6000$. Découvrir le défi" data-en="New: your discipline can win you a $6000 prop firm challenge. See the challenge">New: your discipline can win you a $6000 prop firm challenge. See the challenge</span></a>
+
+<nav>
+<div class="wrap">
+<a class="brand" href="#haut"><img src="../assets/zobou-logo.svg" width="36" height="36" alt="">Zobou</a>
+<ul class="nav-links">
+<li><a data-fr="Fonctions" data-en="Features" href="#fonctions">Features</a></li>
+<li><a data-fr="Aperçu" data-en="Preview" href="#apercu">Preview</a></li>
+<li><a data-fr="Formateurs" data-en="Trainers" href="#formateurs">Trainers</a></li>
+<li><a data-fr="Comment ça marche" data-en="How it works" href="#fonctionnement">How it works</a></li>
+<li><a data-fr="Tarification" data-en="Pricing" href="#tarification">Pricing</a></li>
+<li><a data-fr="Contact" data-en="Contact" href="#contact">Contact</a></li>
+</ul>
+<div class="nav-right">
+<div class="lang-switch" role="group" aria-label="Langue / Language">
+<a class="lang-btn" data-set-lang="fr" href="../">FR</a>
+<a class="lang-btn active" data-set-lang="en" href="./">EN</a>
+</div>
+<a class="btn nav-cta js-order" data-fr="Commander" data-en="Order" href="../commander.html?lang=en">Order</a>
+</div>
+</div>
+</nav>
+
+<section id="haut">
+<div class="wrap">
+<div class="hero-copy">
+<p class="label" data-fr="Journal de trading pour Windows · Hors ligne" data-en="Trading journal for Windows · Offline">Trading journal for Windows · Offline</p>
+<h1 data-fr="Laisse ton plan décider." data-en="Let your plan decide.">Let your plan decide.</h1>
+<p class="lead" data-fr="Zobou t&#x27;avertit &lt;strong&gt;avant que tu sortes de ton plan&lt;/strong&gt;, te montre ce que chaque écart te coûte &lt;strong&gt;en R et en dollars&lt;/strong&gt; et simule ce qu&#x27;aurait été ton compte sans eux. Tout reste sur ton PC, &lt;strong&gt;hors ligne&lt;/strong&gt; : pas de compte en ligne, pas de cloud." data-en="Zobou warns you &lt;strong&gt;before you step outside your plan&lt;/strong&gt;, shows what each deviation costs you &lt;strong&gt;in R and dollars&lt;/strong&gt; and simulates what your account would have been without them. Everything stays on your PC, &lt;strong&gt;offline&lt;/strong&gt;: no online account, no cloud.">Zobou warns you <strong>before you step outside your plan</strong>, shows what each deviation costs you <strong>in R and dollars</strong> and simulates what your account would have been without them. Everything stays on your PC, <strong>offline</strong>: no online account, no cloud.</p>
+<div class="cta-row">
+<a class="btn js-order" data-fr="Commencer à tenir mon plan" data-en="Start sticking to my plan" href="../commander.html?lang=en">Start sticking to my plan</a>
+<a class="btn ghost" data-fr="Regarder la démo en 90 s" data-en="Watch the 90 s demo" href="#demo" data-video="short">Watch the 90 s demo</a>
+</div>
+<div class="price-note">
+<p data-fr="&lt;strong&gt;Paiement unique, sans abonnement.&lt;/strong&gt;" data-en="&lt;strong&gt;One-time payment, no subscription.&lt;/strong&gt;"><strong>One-time payment, no subscription.</strong></p>
+<p class="now" data-fr="Prix actuel : &lt;strong&gt;{p}&lt;/strong&gt;{launch}" data-en="Current price: &lt;strong&gt;{p}&lt;/strong&gt;{launch}">Current price: <strong>$32</strong> (launch price)</p>
+<p data-fr="{stepM} à chaque tranche de {every} ventes. &lt;a href=&quot;#tarification&quot;&gt;Voir la tarification&lt;/a&gt;" data-en="{stepM} after every {every} sales. &lt;a href=&quot;#tarification&quot;&gt;See pricing&lt;/a&gt;">+$20 after every 100 sales. <a href="#tarification">See pricing</a></p>
+</div>
+</div>
+<div class="shot hero-shot"><img src="../screenshots/01-tableau-de-bord.png" width="1920" height="1080" alt="Zobou dashboard: balance, performance in R and %, max drawdown, win rate and discipline score" data-fr-alt="Tableau de bord Zobou : solde, performance en R et en %, drawdown max, winrate et score de discipline" data-en-alt="Zobou dashboard: balance, performance in R and %, max drawdown, win rate and discipline score"></div>
+<figcaption class="hero-cap" data-fr="Ouvre Zobou et sache tout de suite si tu peux trader, et combien risquer." data-en="Open Zobou and know right away whether you can trade, and how much to risk.">Open Zobou and know right away whether you can trade, and how much to risk.</figcaption>
+</div>
+</section>
+
+<section id="demo" class="alt" data-video-section>
+<div class="wrap">
+<div class="video-grid">
+<div class="video-copy">
+<h2 data-fr="Vois en 90 secondes comment Zobou te garde dans ton plan" data-en="See in 90 seconds how Zobou keeps you in your plan">See in 90 seconds how Zobou keeps you in your plan</h2>
+<p data-fr="Regarde comment Zobou te dit si le trading est autorisé ou bloqué, et ce que ça change sur ta courbe." data-en="See how Zobou tells you whether trading is allowed or blocked, and what it changes on your curve.">See how Zobou tells you whether trading is allowed or blocked, and what it changes on your curve.</p>
+<a data-fr="Démo complète de 18 minutes →" data-en="Full 18-minute demo →" href="https://youtu.be/T9Upj32Xodo" data-video="long" target="_blank" rel="noopener">Full 18-minute demo →</a>
+</div>
+<div class="player"><iframe id="player-short" title="Zobou en 90 secondes" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<a class="btn ghost" data-video="yt-short" data-fr="Ouvrir sur YouTube" data-en="Open on YouTube" href="https://youtu.be/qMLuk-PwldU">Open on YouTube</a>
+</div>
+</div>
+</section>
+
+<section id="fonctions">
+<div class="wrap">
+<div class="sec-head"><h2 data-fr="Ce que Zobou change pour toi" data-en="What Zobou changes for you">What Zobou changes for you</h2></div><div class="cols"><div class="card"><h3 data-fr="Vois enfin ce que ton indiscipline te coûte" data-en="Finally see what your indiscipline costs you">Finally see what your indiscipline costs you</h3><ul><li data-fr="&lt;strong&gt;Simulation sans écarts :&lt;/strong&gt; un bouton rejoue tes trades un par un, sans les trades à écarts, pour montrer ce qu&#x27;aurait réellement été ta performance. Ce n&#x27;est pas une simple soustraction : les trades retirés changent tes séries de gains et de pertes, donc tes paliers de risque." data-en="&lt;strong&gt;No-deviation simulation:&lt;/strong&gt; one button replays your trades one by one, without the trades that had deviations, to show what your performance would really have been. It is not a simple subtraction: removed trades change your win and loss streaks, and therefore your risk tiers."><strong>No-deviation simulation:</strong> one button replays your trades one by one, without the trades that had deviations, to show what your performance would really have been. It is not a simple subtraction: removed trades change your win and loss streaks, and therefore your risk tiers.</li><li data-fr="Chaque trade reçoit la liste de ses écarts par rapport à tes règles." data-en="Every trade gets a list of its deviations from your rules.">Every trade gets a list of its deviations from your rules.</li><li data-fr="Un score de discipline, indépendant du résultat, selon le pourcentage de trades qui respectent à 100 % ton plan et ton money management." data-en="A discipline score, independent of results, based on the percentage of trades that fully respect your plan and your money management.">A discipline score, independent of results, based on the percentage of trades that fully respect your plan and your money management.</li><li data-fr="Une comparaison directe du R moyen des trades conformes et non conformes, et le coût de tes écarts en R et en dollars." data-en="A direct comparison of average R between compliant and non-compliant trades, and what your deviations cost in R and dollars.">A direct comparison of average R between compliant and non-compliant trades, and what your deviations cost in R and dollars.</li><li data-fr="Les revues hebdomadaires sont obligatoires : tu dois réfléchir et tirer des leçons de la semaine écoulée." data-en="Weekly reviews are mandatory: you have to reflect and draw lessons from the week that just ended.">Weekly reviews are mandatory: you have to reflect and draw lessons from the week that just ended.</li></ul></div><div class="card"><h3 data-fr="Sache quand t&#x27;arrêter, avant que ça dégénère" data-en="Know when to stop, before it gets out of hand">Know when to stop, before it gets out of hand</h3><ul><li data-fr="Risque de base, limites de perte par jour, semaine et mois, nombre de trades maximum par jour, exposition simultanée maximale." data-en="Base risk, loss limits per day, week and month, maximum trades per day, maximum simultaneous exposure.">Base risk, loss limits per day, week and month, maximum trades per day, maximum simultaneous exposure.</li><li data-fr="3 paliers de risque (descente après une série de SL, remontée selon le R cumulé). &lt;strong&gt;La configuration des paliers est facultative.&lt;/strong&gt;" data-en="3 risk tiers (step down after a series of SLs, step back up based on cumulative R). &lt;strong&gt;Configuring the tiers is optional.&lt;/strong&gt;">3 risk tiers (step down after a series of SLs, step back up based on cumulative R). <strong>Configuring the tiers is optional.</strong></li><li data-fr="Protection hebdomadaire de tes gains." data-en="Weekly protection of your gains.">Weekly protection of your gains.</li><li data-fr="Un bandeau permanent indique si le trading est &lt;strong&gt;autorisé ou bloqué&lt;/strong&gt;, ton palier actuel et le risque maximal du prochain trade." data-en="A permanent banner shows whether trading is &lt;strong&gt;allowed or blocked&lt;/strong&gt;, your current tier and the maximum risk of your next trade.">A permanent banner shows whether trading is <strong>allowed or blocked</strong>, your current tier and the maximum risk of your next trade.</li><li data-fr="Chaque trade est évalué avec les règles en vigueur à sa date : l&#x27;historique n&#x27;est jamais réécrit." data-en="Each trade is evaluated with the rules in force on its date: your history is never rewritten.">Each trade is evaluated with the rules in force on its date: your history is never rewritten.</li></ul></div><div class="card"><h3 data-fr="Une routine qui te garde dans ton plan" data-en="A routine that keeps you in your plan">A routine that keeps you in your plan</h3><ul><li data-fr="Plan de trading et check-list pré-trade, routine, journées de pause." data-en="Trading plan and pre-trade checklist, routine, rest days.">Trading plan and pre-trade checklist, routine, rest days.</li><li data-fr="Captures d&#x27;écran par trade (glisser-déposer ou Ctrl+V)." data-en="Screenshots per trade (drag and drop or Ctrl+V).">Screenshots per trade (drag and drop or Ctrl+V).</li><li data-fr="Trades en cours, passage en BE, dépôts et retraits." data-en="Open trades, move to BE, deposits and withdrawals.">Open trades, move to BE, deposits and withdrawals.</li><li data-fr="Calendrier, bilans hebdomadaires et mensuels." data-en="Calendar, weekly and monthly reviews.">Calendar, weekly and monthly reviews.</li><li data-fr="Plusieurs comptes de trading et vue « tous les comptes »." data-en="Multiple trading accounts and an &quot;all accounts&quot; view.">Multiple trading accounts and an "all accounts" view.</li><li data-fr="Interface en &lt;strong&gt;français ou en anglais&lt;/strong&gt; (choix fait à la création du journal)." data-en="Interface in &lt;strong&gt;French or English&lt;/strong&gt; (chosen when you create the journal).">Interface in <strong>French or English</strong> (chosen when you create the journal).</li></ul></div><div class="card"><h3 data-fr="Sache où tu progresses et où tu perds" data-en="Know where you are improving and where you are losing">Know where you are improving and where you are losing</h3><ul><li data-fr="Courbe de performance interactive, solde, performance en R et en %, drawdown, winrate, profit factor, espérance." data-en="Interactive performance curve, balance, performance in R and %, drawdown, win rate, profit factor, expectancy.">Interactive performance curve, balance, performance in R and %, drawdown, win rate, profit factor, expectancy.</li><li data-fr="Suivi de tes performances par jour, setup, actif, session et source." data-en="Performance tracking by day, setup, asset, session and source.">Performance tracking by day, setup, asset, session and source.</li></ul></div><div class="card"><h3 data-fr="Tes stratégies restent à toi" data-en="Your strategies stay yours">Your strategies stay yours</h3><ul><li data-fr="Tes stratégies, tes performances, toutes tes données restent sur ton PC. Zobou fonctionne à &lt;strong&gt;100 % en local&lt;/strong&gt;, hors ligne." data-en="Your strategies, your performance, all your data stays on your PC. Zobou runs &lt;strong&gt;100% locally&lt;/strong&gt;, offline.">Your strategies, your performance, all your data stays on your PC. Zobou runs <strong>100% locally</strong>, offline.</li><li data-fr="Accès protégé par mot de passe. Option d&#x27;ouvrir le journal sur ton smartphone via ton propre point d&#x27;accès." data-en="Password-protected. Optional access from your smartphone over your own hotspot.">Password-protected. Optional access from your smartphone over your own hotspot.</li><li data-fr="Sauvegarde automatique quotidienne, restauration en une commande." data-en="Automatic daily backup, one-command restore.">Automatic daily backup, one-command restore.</li><li data-fr="Exports CSV (ouverts correctement par Excel) et rapport PDF A4 sur la période de ton choix." data-en="CSV exports (open correctly in Excel) and an A4 PDF report for any period you choose.">CSV exports (open correctly in Excel) and an A4 PDF report for any period you choose.</li></ul></div></div></div></section>
+
+<section id="apercu" class="alt">
+<div class="wrap">
+<div class="sec-head">
+<h2 data-fr="Aperçu" data-en="Preview">Preview</h2>
+<p class="lead" data-fr="Les captures montrent l&#x27;interface en français ; Zobou existe aussi en anglais (choix fait à la création du journal). Journal de démonstration : les trades affichés sont fictifs." data-en="The screenshots show the French interface; Zobou is also available in English (the language is chosen when you create your journal). Demo journal: all trades shown are fictitious.">The screenshots show the French interface; Zobou is also available in English (the language is chosen when you create your journal). Demo journal: all trades shown are fictitious.</p>
+</div>
+<div class="track" id="track" tabindex="0" role="region" aria-label="Captures d'écran / Screenshots">
+<figure class="slide"><a class="frame" href="../screenshots/01-tableau-de-bord.png" target="_blank" rel="noopener"><img src="../screenshots/01-tableau-de-bord.png" width="1920" height="1080" alt="Dashboard: indicators, win rate, drawdown and discipline score" data-fr-alt="Tableau de bord : indicateurs, winrate, drawdown et score de discipline" data-en-alt="Dashboard: indicators, win rate, drawdown and discipline score" loading="lazy"></a><figcaption data-fr="Vérifie en quelques secondes si tu tiens ton plan, avant de regarder ton solde." data-en="Check in seconds whether you are sticking to your plan, before looking at your balance.">Check in seconds whether you are sticking to your plan, before looking at your balance.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/02-courbe-performance.png" target="_blank" rel="noopener"><img src="../screenshots/02-courbe-performance.png" width="1920" height="1080" alt="Interactive performance curve" data-fr-alt="Courbe de performance interactive" data-en-alt="Interactive performance curve" loading="lazy"></a><figcaption data-fr="Vois ce que tes écarts te coûtent : chaque trade hors plan est marqué sur ta courbe." data-en="See what your deviations cost you: every off-plan trade is marked on your curve.">See what your deviations cost you: every off-plan trade is marked on your curve.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/03-statistiques-discipline.png" target="_blank" rel="noopener"><img src="../screenshots/03-statistiques-discipline.png" width="1920" height="1080" alt="Statistics and discipline" data-fr-alt="Statistiques et discipline" data-en-alt="Statistics and discipline" loading="lazy"></a><figcaption data-fr="Mesure ce que te coûte l&#x27;indiscipline, en R et en dollars." data-en="Measure what indiscipline costs you, in R and in dollars.">Measure what indiscipline costs you, in R and in dollars.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/11-simulation-sans-ecarts.png" target="_blank" rel="noopener"><img src="../screenshots/11-simulation-sans-ecarts.png" width="1920" height="1080" alt="No-deviation simulation: your actual performance versus compliant trades only, replayed one by one" data-fr-alt="Simulation sans écarts : ta performance réelle face à celle des seuls trades conformes, rejoués un par un" data-en-alt="No-deviation simulation: your actual performance versus compliant trades only, replayed one by one" loading="lazy"></a><figcaption data-fr="Vois ce que tu aurais obtenu en respectant ton plan. Laisse ton plan décider." data-en="See what you would have gotten by following your plan. Let your plan decide.">See what you would have gotten by following your plan. Let your plan decide.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/04-bandeau-statut.png" target="_blank" rel="noopener"><img src="../screenshots/04-bandeau-statut.png" width="1904" height="79" alt="Status banner" data-fr-alt="Bandeau de statut" data-en-alt="Status banner" loading="lazy"></a><figcaption data-fr="Plus de doute avant de cliquer : tu sais si tu as le droit de trader." data-en="No more doubt before you click: you know whether you are allowed to trade.">No more doubt before you click: you know whether you are allowed to trade.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/05-liste-des-trades.png" target="_blank" rel="noopener"><img src="../screenshots/05-liste-des-trades.png" width="1920" height="1080" alt="Trade list" data-fr-alt="Liste des trades" data-en-alt="Trade list" loading="lazy"></a><figcaption data-fr="Retrouve en un coup d&#x27;œil les trades hors plan de ton historique." data-en="Find the off-plan trades in your history at a glance.">Find the off-plan trades in your history at a glance.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/08-fiche-trade-ecarts.png" target="_blank" rel="noopener"><img src="../screenshots/08-fiche-trade-ecarts.png" width="1920" height="1080" alt="New trade form with live checks" data-fr-alt="Formulaire Nouveau trade avec les contrôles en direct" data-en-alt="New trade form with live checks" loading="lazy"></a><figcaption data-fr="Sache avant d&#x27;entrer si ce trade respecte ton plan, pas après." data-en="Know before you enter whether this trade follows your plan, not after.">Know before you enter whether this trade follows your plan, not after.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/06-regles-paliers.png" target="_blank" rel="noopener"><img src="../screenshots/06-regles-paliers.png" width="1920" height="1080" alt="Risk rules" data-fr-alt="Règles de risque" data-en-alt="Risk rules" loading="lazy"></a><figcaption data-fr="Réduis ton risque après une série de pertes, sans décider sous l&#x27;émotion." data-en="Cut your risk after a losing streak, without deciding under emotion.">Cut your risk after a losing streak, without deciding under emotion.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/07-regles-limites.png" target="_blank" rel="noopener"><img src="../screenshots/07-regles-limites.png" width="1920" height="1080" alt="Loss limits and gain protection" data-fr-alt="Limites de perte et protection des gains" data-en-alt="Loss limits and gain protection" loading="lazy"></a><figcaption data-fr="Fixe tes limites à tête reposée. Zobou t&#x27;alerte dès que tu les franchis." data-en="Set your limits with a clear head. Zobou alerts you as soon as you cross them.">Set your limits with a clear head. Zobou alerts you as soon as you cross them.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/09-calendrier.png" target="_blank" rel="noopener"><img src="../screenshots/09-calendrier.png" width="1920" height="1080" alt="Calendar" data-fr-alt="Calendrier" data-en-alt="Calendar" loading="lazy"></a><figcaption data-fr="Repère tes jours rouges et retrouve ce qui s&#x27;est passé ce jour-là." data-en="Spot your red days and find what happened that day.">Spot your red days and find what happened that day.</figcaption></figure><figure class="slide"><a class="frame" href="../screenshots/10-rapport-pdf.png" target="_blank" rel="noopener"><img src="../screenshots/10-rapport-pdf.png" width="897" height="1263" alt="PDF report" data-fr-alt="Rapport PDF" data-en-alt="PDF report" loading="lazy"></a><figcaption data-fr="Sache quoi corriger en premier : ton écart le plus coûteux est mis en avant dans le rapport." data-en="Know what to fix first: your costliest deviation is highlighted in the report.">Know what to fix first: your costliest deviation is highlighted in the report.</figcaption></figure></div>
+<div class="car-ctl"><button class="car-btn" id="prev" type="button" aria-label="Précédent / Previous">&larr;</button><span id="count">1 / 11</span><button class="car-btn" id="next" type="button" aria-label="Suivant / Next">&rarr;</button></div>
+</div>
+</section>
+
+
+<section id="formateurs"><div class="wrap"><div class="sec-head"><h2 data-fr="Pour les formateurs" data-en="For trainers">For trainers</h2><p class="lead" data-fr="Des élèves qui tiennent leur plan, des résultats qui parlent pour votre formation." data-en="Students who stick to their plan, and results that speak for your course.">Students who stick to their plan, and results that speak for your course.</p></div><div class="cols"><div class="card"><h3 data-fr="Sachez qui suit le plan et sur quoi insister" data-en="Know who follows the plan and what to focus on">Know who follows the plan and what to focus on</h3><ul><li data-fr="Chaque élève vous remet un rapport PDF avec sa performance, ses écarts de discipline et ses notes sur ses trades." data-en="Each student gives you a PDF report with their performance, discipline deviations and trade notes.">Each student gives you a PDF report with their performance, discipline deviations and trade notes.</li><li data-fr="Vos bilans s&#x27;appuient sur des chiffres, pas sur des impressions." data-en="Your reviews rely on numbers, not impressions.">Your reviews rely on numbers, not impressions.</li></ul></div><div class="card"><h3 data-fr="Un outil de plus dans votre formation" data-en="One more tool in your course">One more tool in your course</h3><ul><li data-fr="Prix de gros dégressif selon votre nombre d&#x27;élèves." data-en="Volume pricing based on your number of students.">Volume pricing based on your number of students.</li><li data-fr="3 licences offertes pour vous et votre équipe." data-en="3 free licenses for you and your team.">3 free licenses for you and your team.</li><li data-fr="Chaque élève reçoit sa propre licence personnelle et confirme les &lt;a href=&quot;commander.html#conditions&quot;&gt;conditions&lt;/a&gt; avant de recevoir sa clé." data-en="Each student gets their own personal license and confirms the &lt;a href=&quot;commander.html#conditions&quot;&gt;terms&lt;/a&gt; before receiving their key.">Each student gets their own personal license and confirms the <a href="../commander.html#conditions">terms</a> before receiving their key.</li><li data-fr="Paiement unique par licence, accès à vie, sans abonnement." data-en="One-time payment per license, lifetime access, no subscription.">One-time payment per license, lifetime access, no subscription.</li></ul></div></div><div class="cta-row" style="margin-top:28px"><a class="btn js-wa-form" data-fr="Parler de mon nombre d&#x27;élèves" data-en="Talk about my number of students" href="#contact">Talk about my number of students</a></div></div></section>
+<section id="fonctionnement">
+<div class="wrap">
+<div class="sec-head"><h2 data-fr="Prêt en quelques minutes" data-en="Ready in minutes">Ready in minutes</h2></div><ol class="steps"><li data-fr="&lt;strong&gt;Tu commandes&lt;/strong&gt; : tu confirmes les conditions sur la page Commander, puis tu paies (Mobile Money ou crypto)." data-en="&lt;strong&gt;You order&lt;/strong&gt;: you confirm the terms on the Order page, then pay (Mobile Money or crypto)."><strong>You order</strong>: you confirm the terms on the Order page, then pay (Mobile Money or crypto).</li><li data-fr="&lt;strong&gt;Tu installes&lt;/strong&gt; Zobou avec le lien de téléchargement que tu reçois." data-en="&lt;strong&gt;You install&lt;/strong&gt; Zobou with the download link you receive."><strong>You install</strong> Zobou with the download link you receive.</li><li data-fr="&lt;strong&gt;Tu m&#x27;envoies l&#x27;identifiant&lt;/strong&gt; affiché au premier lancement, et je te renvoie ta clé d&#x27;accès." data-en="&lt;strong&gt;You send me the ID&lt;/strong&gt; shown at first launch, and I send you back your access key."><strong>You send me the ID</strong> shown at first launch, and I send you back your access key.</li><li data-fr="&lt;strong&gt;Tu colles ta clé&lt;/strong&gt;, tu crées ton mot de passe et ton solde initial : tu peux commencer à tenir ton plan." data-en="&lt;strong&gt;You paste your key&lt;/strong&gt;, set your password and starting balance: you can start sticking to your plan."><strong>You paste your key</strong>, set your password and starting balance: you can start sticking to your plan.</li></ol><div class="notes"><p data-fr="&lt;strong&gt;Configuration requise :&lt;/strong&gt; Windows 10 ou 11 (64 bits)." data-en="&lt;strong&gt;Requirements:&lt;/strong&gt; Windows 10 or 11 (64-bit)."><strong>Requirements:</strong> Windows 10 or 11 (64-bit).</p></div><details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600" data-fr="Détails pratiques : clé, mises à jour, changement d&#x27;ordinateur" data-en="Practical details: key, updates, changing computer">Practical details: key, updates, changing computer</summary><div class="notes"><p data-fr="La clé est liée à ton ordinateur et vérifiée &lt;strong&gt;hors ligne&lt;/strong&gt;. Aucune connexion internet n&#x27;est nécessaire pour utiliser Zobou." data-en="The key is tied to your computer and verified &lt;strong&gt;offline&lt;/strong&gt;. No internet connection is needed to use Zobou.">The key is tied to your computer and verified <strong>offline</strong>. No internet connection is needed to use Zobou.</p><p data-fr="&lt;strong&gt;Mises à jour :&lt;/strong&gt; ta licence inclut les nouvelles versions publiées pendant &lt;strong&gt;12 mois&lt;/strong&gt; après l&#x27;achat. &lt;strong&gt;Passé ces 12 mois, tu gardes l&#x27;accès à ta version et à toutes celles reçues pendant cette période : elles continuent de fonctionner, sans limite de durée et sans rien payer de plus.&lt;/strong&gt; Seules les versions publiées après les 12 mois nécessitent une prolongation." data-en="&lt;strong&gt;Updates:&lt;/strong&gt; your license includes new versions released within &lt;strong&gt;12 months&lt;/strong&gt; of purchase. &lt;strong&gt;After those 12 months, you keep access to your version and to every version you received during that period: they keep working with no time limit and no extra payment.&lt;/strong&gt; Only versions released after the 12 months require an extension."><strong>Updates:</strong> your license includes new versions released within <strong>12 months</strong> of purchase. <strong>After those 12 months, you keep access to your version and to every version you received during that period: they keep working with no time limit and no extra payment.</strong> Only versions released after the 12 months require an extension.</p><p data-fr="&lt;strong&gt;Changement d&#x27;ordinateur ou réinstallation de Windows :&lt;/strong&gt; envoie-moi le nouvel identifiant &lt;code&gt;ZB-…&lt;/code&gt;, je te génère une nouvelle clé &lt;strong&gt;gratuitement, jusqu&#x27;à 2 fois&lt;/strong&gt;. Au-delà, une réactivation est facturée." data-en="&lt;strong&gt;New computer or Windows reinstall:&lt;/strong&gt; send me the new &lt;code&gt;ZB-…&lt;/code&gt; ID and I will generate a new key &lt;strong&gt;for free, up to 2 times&lt;/strong&gt;. Beyond that, a reactivation fee applies."><strong>New computer or Windows reinstall:</strong> send me the new <code>ZB-…</code> ID and I will generate a new key <strong>for free, up to 2 times</strong>. Beyond that, a reactivation fee applies.</p><p class="quote" data-fr="L&#x27;installateur n&#x27;est pas distribué publiquement : il est envoyé après paiement." data-en="The installer is not publicly distributed: it is sent after payment.">The installer is not publicly distributed: it is sent after payment.</p></div></details></div></section>
+<section id="tarification" class="alt">
+<div class="wrap">
+<div class="sec-head"><h2 data-fr="Tarification" data-en="Pricing">Pricing</h2><p class="lead" data-fr="Le prix de Zobou augmente par paliers, selon le nombre de licences vendues." data-en="The price of Zobou goes up in steps, based on the number of licenses sold.">The price of Zobou goes up in steps, based on the number of licenses sold.</p></div><div class="price-grid"><div class="price-card"><p class="tier" data-fr="Prix actuel" data-en="Current price" id="tier-label">Launch price</p><div class="big"><span class="js-price-big">$32</span><small data-fr="paiement unique" data-en="one-time payment">one-time payment</small></div><p data-fr="{restText}" data-en="{restText}" id="rest">Last license at this price.</p><p data-fr="{nextText}" data-en="{nextText}" id="next" style="color:var(--muted);font-size:15px">Next price: $52</p><p id="sold" data-fr="Licences vendues : &lt;strong&gt;{sold}&lt;/strong&gt;" data-en="Licenses sold: &lt;strong&gt;{sold}&lt;/strong&gt;" style="color:var(--muted);font-size:15px">Licenses sold: <strong>99</strong></p><a class="btn js-order" data-fr="Commander" data-en="Order" href="../commander.html?lang=en">Order</a><p data-fr="&lt;strong&gt;Vente ferme :&lt;/strong&gt; aucun remboursement une fois la clé délivrée. &lt;a href=&quot;commander.html#conditions&quot;&gt;Voir les conditions.&lt;/a&gt;" data-en="&lt;strong&gt;Final sale:&lt;/strong&gt; no refund once the key has been delivered. &lt;a href=&quot;commander.html#conditions&quot;&gt;See the terms.&lt;/a&gt;" style="color:var(--muted);font-size:15px"><strong>Final sale:</strong> no refund once the key has been delivered. <a href="../commander.html#conditions">See the terms.</a></p><p data-fr="Paiement par Mobile Money (MTN MoMo, Orange Money) ou en crypto (BTC, TRON)." data-en="Payment by Mobile Money (MTN MoMo, Orange Money) or crypto (BTC, TRON)." style="color:var(--muted);font-size:15px">Payment by Mobile Money (MTN MoMo, Orange Money) or crypto (BTC, TRON).</p></div><div class="price-side"><div class="scroll-x" style="overflow-x:auto"><table style="min-width:300px"><thead><tr><th data-fr="Licences vendues" data-en="Licenses sold">Licenses sold</th><th data-fr="Prix" data-en="Price">Price</th></tr></thead><tbody id="price-rows"><tr><td>1 to 100</td><td><strong>$32</strong> (launch price)</td></tr><tr><td>101 to 200</td><td>$52</td></tr><tr><td>201 to 300</td><td>$72</td></tr><tr><td>…</td><td>+$20 after every 100 sales</td></tr><tr><td>from the 801st</td><td><strong>$192</strong> (final price)</td></tr></tbody></table></div><ul class="bullets"><li data-fr="Le prix qui s&#x27;applique est celui en vigueur &lt;strong&gt;le jour de ta commande&lt;/strong&gt;." data-en="The price that applies is the one in force &lt;strong&gt;on the day you order&lt;/strong&gt;.">The price that applies is the one in force <strong>on the day you order</strong>.</li><li data-fr="Une fois ta licence achetée, &lt;strong&gt;elle ne change jamais&lt;/strong&gt; : pas de supplément, et ta version reste utilisable pour toujours." data-en="Once you have bought a license, &lt;strong&gt;it never changes&lt;/strong&gt;: no extra fee, and your version stays usable forever.">Once you have bought a license, <strong>it never changes</strong>: no extra fee, and your version stays usable forever.</li><li data-fr="Le prix actuel est toujours indiqué en haut de cette page." data-en="The current price is always shown at the top of this page.">The current price is always shown at the top of this page.</li></ul></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="sec-head"><h2 data-fr="Questions fréquentes" data-en="Frequently asked questions">Frequently asked questions</h2></div><details><summary data-fr="Zobou fonctionne-t-il hors ligne ?" data-en="Does Zobou work offline?">Does Zobou work offline?</summary><p data-fr="Oui. Zobou s&#x27;installe sur ton PC Windows et vérifie ta clé sans connexion. Tes données restent sur ton ordinateur : pas de compte en ligne ni de cloud." data-en="Yes. Zobou is installed on your Windows PC and checks your key without a connection. Your data stays on your computer: no online account and no cloud.">Yes. Zobou is installed on your Windows PC and checks your key without a connection. Your data stays on your computer: no online account and no cloud.</p></details><details><summary data-fr="Zobou marche-t-il avec MT5 ou une prop firm ?" data-en="Does Zobou work with MT5 or a prop firm?">Does Zobou work with MT5 or a prop firm?</summary><p data-fr="Zobou est un journal indépendant de ta plateforme : tu y notes tes trades, qu&#x27;ils soient passés sur MT5 ou ailleurs. Pour une prop firm, tu peux régler tes limites de perte par jour, semaine et mois. Zobou t&#x27;avertit, mais il ne bloque aucun ordre sur ta plateforme." data-en="Zobou is a journal that is independent from your platform: you record your trades in it, whether you place them on MT5 or elsewhere. For a prop firm, you can set daily, weekly and monthly loss limits. Zobou warns you, but it does not block any order on your platform.">Zobou is a journal that is independent from your platform: you record your trades in it, whether you place them on MT5 or elsewhere. For a prop firm, you can set daily, weekly and monthly loss limits. Zobou warns you, but it does not block any order on your platform.</p></details><details><summary data-fr="Y a-t-il un abonnement ?" data-en="Is there a subscription?">Is there a subscription?</summary><p data-fr="Non. Tu paies une seule fois. Les nouvelles versions publiées pendant 12 mois sont incluses, et les versions reçues continuent de fonctionner ensuite." data-en="No. You pay once. New versions released during 12 months are included, and the versions you received keep working afterwards.">No. You pay once. New versions released during 12 months are included, and the versions you received keep working afterwards.</p></details><details><summary data-fr="Puis-je ajouter des captures d&#x27;écran à un trade ?" data-en="Can I add screenshots to a trade?">Can I add screenshots to a trade?</summary><p data-fr="Oui, jusqu&#x27;à 6 captures d&#x27;écran pour chaque trade." data-en="Yes, up to 6 screenshots for each trade.">Yes, up to 6 screenshots for each trade.</p></details><details><summary data-fr="Zobou importe-t-il automatiquement les trades ?" data-en="Does Zobou import trades automatically?">Does Zobou import trades automatically?</summary><p data-fr="Non. Zobou sert à contrôler la conformité d&#x27;un trade avant la prise de position, et le simple fait de remplir son journal à la main entraîne déjà la discipline. Un journal qui importe les trades sert surtout à constater les dégâts." data-en="No. Zobou is there to check that a trade follows your rules before you open it, and simply filling in your journal by hand already trains discipline. A journal that imports trades mostly lets you see the damage afterwards.">No. Zobou is there to check that a trade follows your rules before you open it, and simply filling in your journal by hand already trains discipline. A journal that imports trades mostly lets you see the damage afterwards.</p></details><details><summary data-fr="Zobou peut-il bloquer l&#x27;ouverture d&#x27;un trade ?" data-en="Can Zobou block me from opening a trade?">Can Zobou block me from opening a trade?</summary><p data-fr="Non. Il te prévient avant l&#x27;écart et montre sur le tableau de bord ce que te coûte l&#x27;indiscipline." data-en="No. It warns you before you break your plan and shows on the dashboard what indiscipline costs you.">No. It warns you before you break your plan and shows on the dashboard what indiscipline costs you.</p></details><details><summary data-fr="Puis-je suivre plusieurs comptes avec Zobou ?" data-en="Can I track several accounts with Zobou?">Can I track several accounts with Zobou?</summary><p data-fr="Oui. Chaque compte a ses propres statistiques et son propre plan de trading, indépendamment des autres. Une page rassemble aussi les performances de tes différents comptes." data-en="Yes. Each account has its own statistics and its own trading plan, independently of the others. One page also brings together the performance of your accounts.">Yes. Each account has its own statistics and its own trading plan, independently of the others. One page also brings together the performance of your accounts.</p></details></div></section><section id="contact">
+<div class="wrap">
+<div class="sec-head"><h2 data-fr="Achat et contact" data-en="Purchase and contact">Purchase and contact</h2></div><div class="contact-list"><p data-fr="&lt;strong&gt;Commander, questions, support :&lt;/strong&gt; &lt;a href=&quot;mailto:{email}&quot;&gt;{email}&lt;/a&gt; · WhatsApp : &lt;a class=&quot;js-wa&quot; href=&quot;https://wa.me/{wa}&quot;&gt;{waDisplay}&lt;/a&gt;" data-en="&lt;strong&gt;Order, questions, support:&lt;/strong&gt; &lt;a href=&quot;mailto:{email}&quot;&gt;{email}&lt;/a&gt; · WhatsApp: &lt;a class=&quot;js-wa&quot; href=&quot;https://wa.me/{wa}&quot;&gt;{waDisplay}&lt;/a&gt;"><strong>Order, questions, support:</strong> <a href="mailto:benjaminnkoa47@gmail.com">benjaminnkoa47@gmail.com</a> · WhatsApp: <a class="js-wa" href="https://wa.me/237672270193">+237 672 270 193</a></p><p data-fr="&lt;strong&gt;Moyens de paiement :&lt;/strong&gt; Mobile Money (MTN MoMo, Orange Money) et crypto (Bitcoin BTC, TRON TRX). La crypto est ouverte à tous, mais surtout utile hors du Cameroun, où le Mobile Money est plus simple." data-en="&lt;strong&gt;Payment:&lt;/strong&gt; Mobile Money (MTN MoMo, Orange Money) and crypto (Bitcoin BTC, TRON TRX). Crypto is open to everyone, but mostly useful outside Cameroon, where Mobile Money is simpler."><strong>Payment:</strong> Mobile Money (MTN MoMo, Orange Money) and crypto (Bitcoin BTC, TRON TRX). Crypto is open to everyone, but mostly useful outside Cameroon, where Mobile Money is simpler.</p></div><div class="cta-row" style="margin-top:28px"><a class="btn js-order" data-fr="Commander" data-en="Order" href="../commander.html?lang=en">Order</a></div></div></section><footer><div class="wrap"><p data-fr="&lt;strong&gt;Avertissement :&lt;/strong&gt; Zobou est un outil de suivi et de discipline. Il ne donne aucun conseil en investissement et ne garantit aucun résultat. Le trading comporte un risque de perte en capital." data-en="&lt;strong&gt;Disclaimer:&lt;/strong&gt; Zobou is a tracking and discipline tool. It does not provide investment advice and does not guarantee any result. Trading involves a risk of capital loss."><strong>Disclaimer:</strong> Zobou is a tracking and discipline tool. It does not provide investment advice and does not guarantee any result. Trading involves a risk of capital loss.</p><p data-fr="&lt;a href=&quot;commander.html#conditions&quot;&gt;Conditions générales&lt;/a&gt; · &lt;a href=&quot;commander.html#confidentialite&quot;&gt;Politique de confidentialité&lt;/a&gt;" data-en="&lt;a href=&quot;commander.html#conditions&quot;&gt;Terms and conditions&lt;/a&gt; · &lt;a href=&quot;commander.html#confidentialite&quot;&gt;Privacy policy&lt;/a&gt;"><a href="../commander.html#conditions">Terms and conditions</a> · <a href="../commander.html#confidentialite">Privacy policy</a></p><p data-fr="© Benjamin Nkoa (Finova Capital)" data-en="© Benjamin Nkoa (Finova Capital)">© Benjamin Nkoa (Finova Capital)</p></div></footer>
+<script>
+// Réglages : lus dans config.json (à la racine du site)
+var CFG = null;
+var PAGE_LANG = document.documentElement.getAttribute("data-page-lang");
+var ROOT = PAGE_LANG === "en" ? "../" : "";
+
+var TITLES = {
+  fr: "Zobou : journal de trading pour Windows",
+  en: "Zobou: trading journal for Windows"
+};
+var WA_TEXT = {
+  fr: "Bonjour, j'ai une question sur Zobou.",
+  en: "Hello, I have a question about Zobou."
+};
+
+function pricing(lang) {
+  var P = CFG.prix, every = P.ventes_par_palier;
+  var n = Math.max(0, Math.floor(CFG.licences_vendues)), tier = Math.floor(n / every);
+  var price = Math.min(P.final, P.depart + P.increment * tier), hasNext = price < P.final;
+  var next = Math.min(P.final, price + P.increment), rest = every - (n % every), fr = lang === "fr";
+  var money = function (v) { return fr ? v + " $" : "$" + v; };
+  var restText = !hasNext ? (fr ? "Prix final." : "Final price.")
+    : rest === 1 ? (fr ? "Dernière licence à ce prix." : "Last license at this price.")
+    : (fr ? "Plus que " + rest + " licences à ce prix." : "Only " + rest + " licenses left at this price.");
+  return {
+    "{p}": money(price),
+    "{launch}": tier === 0 ? (fr ? " (prix de lancement)" : " (launch price)") : "",
+    "{restText}": restText,
+    "{sold}": String(n),
+    "{stepM}": "+" + money(P.increment),
+    "{every}": String(every),
+    "{email}": CFG.contact.email,
+    "{wa}": CFG.contact.whatsapp,
+    "{waDisplay}": CFG.contact.whatsapp_affichage,
+    "{nextText}": hasNext ? (fr ? "Prochain prix : " : "Next price: ") + money(next) : "",
+    tier: tier, big: money(price), price: price
+  };
+}
+
+function ordinal(n, fr) {
+  if (fr) return n + "ᵉ";
+  var r = n % 100, s = (r >= 11 && r <= 13) ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th");
+  return n + s;
+}
+function renderPriceTable(lang) {
+  var P = CFG.prix, every = P.ventes_par_palier, fr = lang === "fr", rows = "";
+  var money = function (v) { return fr ? v + " $" : "$" + v; };
+  for (var i = 0; i < 3; i++) {
+    var pr = Math.min(P.final, P.depart + P.increment * i);
+    var cell = i === 0 ? "<strong>" + money(pr) + "</strong> " + (fr ? "(prix de lancement)" : "(launch price)") : money(pr);
+    rows += "<tr><td>" + (i * every + 1) + (fr ? " à " : " to ") + ((i + 1) * every) + "</td><td>" + cell + "</td></tr>";
+  }
+  var lastTier = Math.ceil((P.final - P.depart) / P.increment);
+  rows += "<tr><td>…</td><td>" + (fr ? "+" + money(P.increment) + " après chaque tranche de " + every + " ventes" : "+" + money(P.increment) + " after every " + every + " sales") + "</td></tr>";
+  rows += "<tr><td>" + (fr ? "à partir de la " : "from the ") + ordinal(lastTier * every + 1, fr) + "</td><td><strong>" + money(P.final) + "</strong> " + (fr ? "(prix final)" : "(final price)") + "</td></tr>";
+  var tb = document.getElementById("price-rows"); if (tb) tb.innerHTML = rows;
+}
+
+function setLang(lang) {
+  var p = pricing(lang);
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang];
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    var on = b.getAttribute("data-set-lang") === lang;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("[data-fr]").forEach(function (el) {
+    var v = el.getAttribute("data-" + lang);
+    if (v === null) return;
+    Object.keys(p).forEach(function (k) { if (k.charAt(0) === "{") v = v.split(k).join(p[k]); });
+    el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-fr-alt]").forEach(function (img) {
+    img.alt = img.getAttribute("data-" + lang + "-alt");
+  });
+  renderPriceTable(lang);
+  document.querySelectorAll(".js-price-big").forEach(function (e) { e.textContent = p.big; });
+  var tl = document.getElementById("tier-label");
+  if (tl) tl.textContent = p.tier === 0 ? (lang === "fr" ? "Prix de lancement" : "Launch price") : (lang === "fr" ? "Prix actuel" : "Current price");
+  var nx = document.getElementById("next"); if (nx) nx.hidden = !p["{nextText}"];
+  document.querySelectorAll(".js-wa").forEach(function (a) {
+    a.href = "https://wa.me/" + CFG.contact.whatsapp + "?text=" + encodeURIComponent(WA_TEXT[lang]);
+  });
+  document.querySelectorAll(".js-wa-form").forEach(function (a) {
+    var t = lang === "fr" ? "Bonjour, je suis formateur et je souhaite connaître l'offre de gros Zobou pour mes élèves." : "Hi, I am a trainer and I would like Zobou's volume offer for my students.";
+    a.href = "https://wa.me/" + CFG.contact.whatsapp + "?text=" + encodeURIComponent(t);
+  });
+  document.querySelectorAll(".js-order").forEach(function (a) {
+    a.href = ROOT + "commander.html?lang=" + lang;
+  });
+  try { localStorage.setItem("zobou-lang", lang); } catch (e) {}
+}
+
+function ytId(u) {
+  var m = String(u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? m[1] : "";
+}
+function setupVideos() {
+  var VIDEO_COURTE = (CFG.videos && CFG.videos.courte) || "", VIDEO_LONGUE = (CFG.videos && CFG.videos.longue) || "";
+  var shortId = ytId(VIDEO_COURTE);
+  var frame = document.getElementById("player-short");
+  if (shortId) frame.src = "https://www.youtube.com/embed/" + shortId + "?rel=0";
+  else frame.parentNode.hidden = true;
+  document.querySelectorAll("[data-video]").forEach(function (a) {
+    var kind = a.getAttribute("data-video");
+    if (kind === "yt-short") { if (shortId) { a.href = VIDEO_COURTE; a.target = "_blank"; a.rel = "noopener"; } else a.hidden = true; return; }
+    if (kind === "short") { if (!shortId) a.hidden = true; return; } /* reste un lien interne vers #demo */
+    if (VIDEO_LONGUE) { a.href = VIDEO_LONGUE; a.target = "_blank"; a.rel = "noopener"; } else { a.hidden = true; }
+  });
+  if (!shortId && !VIDEO_LONGUE) document.querySelector("[data-video-section]").hidden = true;
+}
+
+document.querySelectorAll(".lang-btn").forEach(function (b) {
+  b.addEventListener("click", function () { try { localStorage.setItem("zobou-lang", b.getAttribute("data-set-lang")); } catch (e) {} });
+});
+(function () {
+  var track = document.getElementById("track");
+  var prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count");
+  var slides = track.children, total = slides.length;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+  function update() {
+    var i = Math.min(total - 1, Math.round(track.scrollLeft / step()));
+    var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    if (atEnd) i = total - 1;
+    count.textContent = (i + 1) + " / " + total;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = atEnd;
+  }
+  function go(d) { track.scrollBy({ left: d * step(), behavior: reduce ? "auto" : "smooth" }); }
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+var initial = PAGE_LANG;
+try {
+  var q = new URLSearchParams(location.search).get("lang");
+  if (PAGE_LANG === "fr" && (q === "en" || (q !== "fr" && localStorage.getItem("zobou-lang") === "en"))) location.replace("en/" + location.hash);
+} catch (e) {}
+function loadConfig(cb) {
+  fetch(ROOT + "config.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (c) { CFG = c; cb(); document.body.classList.remove("loading"); })
+    .catch(function (e) {
+      console.error("config.json : chargement impossible", e);
+      document.body.classList.remove("loading");
+      var d = document.createElement("div");
+      d.setAttribute("role", "alert");
+      d.style.cssText = "padding:14px 20px;background:#B3261E;color:#fff;text-align:center;font-size:15px";
+      d.textContent = "Les réglages du site n'ont pas pu être chargés. Recharge la page dans un instant.";
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+}
+loadConfig(function () { setupVideos(); setLang(initial); });
+</script>
+</body>
+</html>

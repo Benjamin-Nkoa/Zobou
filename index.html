@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-page-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zobou : journal de trading pour Windows</title>
 <meta name="description" content="Reprends le contrôle sur tes données, rentabilise la discipline. Zobou est un journal de trading pour Windows : il applique tes règles de risque à ta place et fonctionne hors ligne.">
+<link rel="canonical" href="https://zobou-mcko.kennhosting.app/">
+<link rel="alternate" hreflang="fr" href="https://zobou-mcko.kennhosting.app/">
+<link rel="alternate" hreflang="en" href="https://zobou-mcko.kennhosting.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://zobou-mcko.kennhosting.app/">
 <meta property="og:title" content="Zobou : journal de trading pour Windows">
 <meta property="og:description" content="Reprends le contrôle sur tes données, rentabilise la discipline.">
 <meta property="og:type" content="website">
@@ -109,6 +113,9 @@ th:last-child,td:last-child{text-align:right;padding-right:0}
 .bullets{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft);font-size:16px}.bullets li::marker{color:var(--text)}
 .contact-list{display:flex;flex-direction:column;gap:12px;color:var(--soft);font-size:17px;overflow-wrap:anywhere}.contact-list strong{color:var(--text)}
 @media(max-width:560px){section{padding:56px 0}.price-card .big{font-size:58px}.card{padding:22px}}
+#faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+#faq summary{cursor:pointer;font-weight:600}
+a.lang-btn{text-decoration:none;display:inline-block}
 </style>
 <style>body.loading{visibility:hidden}</style>
 </head>
@@ -129,8 +136,8 @@ th:last-child,td:last-child{text-align:right;padding-right:0}
 </ul>
 <div class="nav-right">
 <div class="lang-switch" role="group" aria-label="Langue / Language">
-<button class="lang-btn active" type="button" data-set-lang="fr" aria-pressed="true">FR</button>
-<button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+<a class="lang-btn active" data-set-lang="fr" href="./">FR</a>
+<a class="lang-btn" data-set-lang="en" href="en/">EN</a>
 </div>
 <a class="btn nav-cta js-order" data-fr="Commander" data-en="Order" href="commander.html">Commander</a>
 </div>
@@ -196,12 +203,14 @@ th:last-child,td:last-child{text-align:right;padding-right:0}
 <section id="tarification" class="alt">
 <div class="wrap">
 <div class="sec-head"><h2 data-fr="Tarification" data-en="Pricing">Tarification</h2><p class="lead" data-fr="Le prix de Zobou augmente par paliers, selon le nombre de licences vendues." data-en="The price of Zobou goes up in steps, based on the number of licenses sold.">Le prix de Zobou augmente par paliers, selon le nombre de licences vendues.</p></div><div class="price-grid"><div class="price-card"><p class="tier" data-fr="Prix actuel" data-en="Current price" id="tier-label">Prix de lancement</p><div class="big"><span class="js-price-big">32 $</span><small data-fr="paiement unique" data-en="one-time payment">paiement unique</small></div><p data-fr="{restText}" data-en="{restText}" id="rest">Dernière licence à ce prix.</p><p data-fr="{nextText}" data-en="{nextText}" id="next" style="color:var(--muted);font-size:15px">Prochain prix : 52 $</p><p id="sold" data-fr="Licences vendues : &lt;strong&gt;{sold}&lt;/strong&gt;" data-en="Licenses sold: &lt;strong&gt;{sold}&lt;/strong&gt;" style="color:var(--muted);font-size:15px">Licences vendues : <strong>99</strong></p><a class="btn js-order" data-fr="Commander" data-en="Order" href="commander.html">Commander</a><p data-fr="&lt;strong&gt;Vente ferme :&lt;/strong&gt; aucun remboursement une fois la clé délivrée. &lt;a href=&quot;commander.html#conditions&quot;&gt;Voir les conditions.&lt;/a&gt;" data-en="&lt;strong&gt;Final sale:&lt;/strong&gt; no refund once the key has been delivered. &lt;a href=&quot;commander.html#conditions&quot;&gt;See the terms.&lt;/a&gt;" style="color:var(--muted);font-size:15px"><strong>Vente ferme :</strong> aucun remboursement une fois la clé délivrée. <a href="commander.html#conditions">Voir les conditions.</a></p><p data-fr="Paiement par Mobile Money (MTN MoMo, Orange Money) ou en crypto (BTC, TRON)." data-en="Payment by Mobile Money (MTN MoMo, Orange Money) or crypto (BTC, TRON)." style="color:var(--muted);font-size:15px">Paiement par Mobile Money (MTN MoMo, Orange Money) ou en crypto (BTC, TRON).</p></div><div class="price-side"><div class="scroll-x" style="overflow-x:auto"><table style="min-width:300px"><thead><tr><th data-fr="Licences vendues" data-en="Licenses sold">Licences vendues</th><th data-fr="Prix" data-en="Price">Prix</th></tr></thead><tbody id="price-rows"><tr><td>1 à 100</td><td><strong>32 $</strong> (prix de lancement)</td></tr><tr><td>101 à 200</td><td>52 $</td></tr><tr><td>201 à 300</td><td>72 $</td></tr><tr><td>…</td><td>+20 $ après chaque tranche de 100 ventes</td></tr><tr><td>à partir de la 801ᵉ</td><td><strong>192 $</strong> (prix final)</td></tr></tbody></table></div><ul class="bullets"><li data-fr="Le prix qui s&#x27;applique est celui en vigueur &lt;strong&gt;le jour de ta commande&lt;/strong&gt;." data-en="The price that applies is the one in force &lt;strong&gt;on the day you order&lt;/strong&gt;.">Le prix qui s'applique est celui en vigueur <strong>le jour de ta commande</strong>.</li><li data-fr="Une fois ta licence achetée, &lt;strong&gt;elle ne change jamais&lt;/strong&gt; : pas de supplément, et ta version reste utilisable pour toujours." data-en="Once you have bought a license, &lt;strong&gt;it never changes&lt;/strong&gt;: no extra fee, and your version stays usable forever.">Une fois ta licence achetée, <strong>elle ne change jamais</strong> : pas de supplément, et ta version reste utilisable pour toujours.</li><li data-fr="Le prix actuel est toujours indiqué en haut de cette page." data-en="The current price is always shown at the top of this page.">Le prix actuel est toujours indiqué en haut de cette page.</li></ul></div></div></div></section>
-<section id="contact">
+<section id="faq"><div class="wrap"><div class="sec-head"><h2 data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</h2></div><details><summary data-fr="Zobou fonctionne-t-il hors ligne ?" data-en="Does Zobou work offline?">Zobou fonctionne-t-il hors ligne ?</summary><p data-fr="Oui. Zobou s&#x27;installe sur ton PC Windows et vérifie ta clé sans connexion. Tes données restent sur ton ordinateur : pas de compte en ligne ni de cloud." data-en="Yes. Zobou is installed on your Windows PC and checks your key without a connection. Your data stays on your computer: no online account and no cloud.">Oui. Zobou s'installe sur ton PC Windows et vérifie ta clé sans connexion. Tes données restent sur ton ordinateur : pas de compte en ligne ni de cloud.</p></details><details><summary data-fr="Zobou marche-t-il avec MT5 ou une prop firm ?" data-en="Does Zobou work with MT5 or a prop firm?">Zobou marche-t-il avec MT5 ou une prop firm ?</summary><p data-fr="Zobou est un journal indépendant de ta plateforme : tu y notes tes trades, qu&#x27;ils soient passés sur MT5 ou ailleurs. Pour une prop firm, tu peux régler tes limites de perte par jour, semaine et mois. Zobou t&#x27;avertit, mais il ne bloque aucun ordre sur ta plateforme." data-en="Zobou is a journal that is independent from your platform: you record your trades in it, whether you place them on MT5 or elsewhere. For a prop firm, you can set daily, weekly and monthly loss limits. Zobou warns you, but it does not block any order on your platform.">Zobou est un journal indépendant de ta plateforme : tu y notes tes trades, qu'ils soient passés sur MT5 ou ailleurs. Pour une prop firm, tu peux régler tes limites de perte par jour, semaine et mois. Zobou t'avertit, mais il ne bloque aucun ordre sur ta plateforme.</p></details><details><summary data-fr="Y a-t-il un abonnement ?" data-en="Is there a subscription?">Y a-t-il un abonnement ?</summary><p data-fr="Non. Tu paies une seule fois. Les nouvelles versions publiées pendant 12 mois sont incluses, et les versions reçues continuent de fonctionner ensuite." data-en="No. You pay once. New versions released during 12 months are included, and the versions you received keep working afterwards.">Non. Tu paies une seule fois. Les nouvelles versions publiées pendant 12 mois sont incluses, et les versions reçues continuent de fonctionner ensuite.</p></details><details><summary data-fr="Puis-je ajouter des captures d&#x27;écran à un trade ?" data-en="Can I add screenshots to a trade?">Puis-je ajouter des captures d'écran à un trade ?</summary><p data-fr="Oui, jusqu&#x27;à 6 captures d&#x27;écran pour chaque trade." data-en="Yes, up to 6 screenshots for each trade.">Oui, jusqu'à 6 captures d'écran pour chaque trade.</p></details><details><summary data-fr="Zobou importe-t-il automatiquement les trades ?" data-en="Does Zobou import trades automatically?">Zobou importe-t-il automatiquement les trades ?</summary><p data-fr="Non. Zobou sert à contrôler la conformité d&#x27;un trade avant la prise de position, et le simple fait de remplir son journal à la main entraîne déjà la discipline. Un journal qui importe les trades sert surtout à constater les dégâts." data-en="No. Zobou is there to check that a trade follows your rules before you open it, and simply filling in your journal by hand already trains discipline. A journal that imports trades mostly lets you see the damage afterwards.">Non. Zobou sert à contrôler la conformité d'un trade avant la prise de position, et le simple fait de remplir son journal à la main entraîne déjà la discipline. Un journal qui importe les trades sert surtout à constater les dégâts.</p></details><details><summary data-fr="Zobou peut-il bloquer l&#x27;ouverture d&#x27;un trade ?" data-en="Can Zobou block me from opening a trade?">Zobou peut-il bloquer l'ouverture d'un trade ?</summary><p data-fr="Non. Il te prévient avant l&#x27;écart et montre sur le tableau de bord ce que te coûte l&#x27;indiscipline." data-en="No. It warns you before you break your plan and shows on the dashboard what indiscipline costs you.">Non. Il te prévient avant l'écart et montre sur le tableau de bord ce que te coûte l'indiscipline.</p></details><details><summary data-fr="Puis-je suivre plusieurs comptes avec Zobou ?" data-en="Can I track several accounts with Zobou?">Puis-je suivre plusieurs comptes avec Zobou ?</summary><p data-fr="Oui. Chaque compte a ses propres statistiques et son propre plan de trading, indépendamment des autres. Une page rassemble aussi les performances de tes différents comptes." data-en="Yes. Each account has its own statistics and its own trading plan, independently of the others. One page also brings together the performance of your accounts.">Oui. Chaque compte a ses propres statistiques et son propre plan de trading, indépendamment des autres. Une page rassemble aussi les performances de tes différents comptes.</p></details></div></section><section id="contact">
 <div class="wrap">
 <div class="sec-head"><h2 data-fr="Achat et contact" data-en="Purchase and contact">Achat et contact</h2></div><div class="contact-list"><p data-fr="&lt;strong&gt;Commander, questions, support :&lt;/strong&gt; &lt;a href=&quot;mailto:{email}&quot;&gt;{email}&lt;/a&gt; · WhatsApp : &lt;a class=&quot;js-wa&quot; href=&quot;https://wa.me/{wa}&quot;&gt;{waDisplay}&lt;/a&gt;" data-en="&lt;strong&gt;Order, questions, support:&lt;/strong&gt; &lt;a href=&quot;mailto:{email}&quot;&gt;{email}&lt;/a&gt; · WhatsApp: &lt;a class=&quot;js-wa&quot; href=&quot;https://wa.me/{wa}&quot;&gt;{waDisplay}&lt;/a&gt;"><strong>Commander, questions, support :</strong> <a href="mailto:benjaminnkoa47@gmail.com">benjaminnkoa47@gmail.com</a> · WhatsApp : <a class="js-wa" href="https://wa.me/237672270193">+237 672 270 193</a></p><p data-fr="&lt;strong&gt;Moyens de paiement :&lt;/strong&gt; Mobile Money (MTN MoMo, Orange Money) et crypto (Bitcoin BTC, TRON TRX). La crypto est ouverte à tous, mais surtout utile hors du Cameroun, où le Mobile Money est plus simple." data-en="&lt;strong&gt;Payment:&lt;/strong&gt; Mobile Money (MTN MoMo, Orange Money) and crypto (Bitcoin BTC, TRON TRX). Crypto is open to everyone, but mostly useful outside Cameroon, where Mobile Money is simpler."><strong>Moyens de paiement :</strong> Mobile Money (MTN MoMo, Orange Money) et crypto (Bitcoin BTC, TRON TRX). La crypto est ouverte à tous, mais surtout utile hors du Cameroun, où le Mobile Money est plus simple.</p></div><div class="cta-row" style="margin-top:28px"><a class="btn js-order" data-fr="Commander" data-en="Order" href="commander.html">Commander</a></div></div></section><footer><div class="wrap"><p data-fr="&lt;strong&gt;Avertissement :&lt;/strong&gt; Zobou est un outil de suivi et de discipline. Il ne donne aucun conseil en investissement et ne garantit aucun résultat. Le trading comporte un risque de perte en capital." data-en="&lt;strong&gt;Disclaimer:&lt;/strong&gt; Zobou is a tracking and discipline tool. It does not provide investment advice and does not guarantee any result. Trading involves a risk of capital loss."><strong>Avertissement :</strong> Zobou est un outil de suivi et de discipline. Il ne donne aucun conseil en investissement et ne garantit aucun résultat. Le trading comporte un risque de perte en capital.</p><p data-fr="&lt;a href=&quot;commander.html#conditions&quot;&gt;Conditions générales&lt;/a&gt; · &lt;a href=&quot;commander.html#confidentialite&quot;&gt;Politique de confidentialité&lt;/a&gt;" data-en="&lt;a href=&quot;commander.html#conditions&quot;&gt;Terms and conditions&lt;/a&gt; · &lt;a href=&quot;commander.html#confidentialite&quot;&gt;Privacy policy&lt;/a&gt;"><a href="commander.html#conditions">Conditions générales</a> · <a href="commander.html#confidentialite">Politique de confidentialité</a></p><p data-fr="© Benjamin Nkoa (Finova Capital)" data-en="© Benjamin Nkoa (Finova Capital)">© Benjamin Nkoa (Finova Capital)</p></div></footer>
 <script>
 // Réglages : lus dans config.json (à la racine du site)
 var CFG = null;
+var PAGE_LANG = document.documentElement.getAttribute("data-page-lang");
+var ROOT = PAGE_LANG === "en" ? "../" : "";
 
 var TITLES = {
   fr: "Zobou : journal de trading pour Windows",
@@ -286,7 +295,7 @@ function setLang(lang) {
     a.href = "https://wa.me/" + CFG.contact.whatsapp + "?text=" + encodeURIComponent(t);
   });
   document.querySelectorAll(".js-order").forEach(function (a) {
-    a.href = "commander.html?lang=" + lang;
+    a.href = ROOT + "commander.html?lang=" + lang;
   });
   try { localStorage.setItem("zobou-lang", lang); } catch (e) {}
 }
@@ -311,7 +320,7 @@ function setupVideos() {
 }
 
 document.querySelectorAll(".lang-btn").forEach(function (b) {
-  b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); });
+  b.addEventListener("click", function () { try { localStorage.setItem("zobou-lang", b.getAttribute("data-set-lang")); } catch (e) {} });
 });
 (function () {
   var track = document.getElementById("track");
@@ -334,14 +343,13 @@ document.querySelectorAll(".lang-btn").forEach(function (b) {
   window.addEventListener("resize", update);
   update();
 })();
-var initial = "fr";
+var initial = PAGE_LANG;
 try {
   var q = new URLSearchParams(location.search).get("lang");
-  if (q === "en" || q === "fr") initial = q;
-  else if (localStorage.getItem("zobou-lang") === "en") initial = "en";
+  if (PAGE_LANG === "fr" && (q === "en" || (q !== "fr" && localStorage.getItem("zobou-lang") === "en"))) location.replace("en/" + location.hash);
 } catch (e) {}
 function loadConfig(cb) {
-  fetch("config.json", { cache: "no-cache" })
+  fetch(ROOT + "config.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (c) { CFG = c; cb(); document.body.classList.remove("loading"); })
     .catch(function (e) {
