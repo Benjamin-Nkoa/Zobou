@@ -6,8 +6,8 @@
 
 ---
 
-> **Current price: $30 (launch price), one-time payment.** No subscription. **12 months of updates included.**
-> The price goes up by $20 after every 10 sales, until it reaches $490: [see pricing](#pricing).
+> **Launch price: $32, one-time payment.** No subscription. **12 months of updates included.**
+> The price goes up by $20 after every 100 sales, until it reaches $192: [see the current price on the website](https://zobou-mcko.kennhosting.app/en/).
 > Pay by **Mobile Money** (MTN MoMo, Orange Money) or **crypto** (BTC, TRON) → [Order](mailto:benjaminnkoa47@gmail.com)
 
 Zobou is a trading journal for Windows. It logs your trades, **enforces your risk rules for you**, and shows where your discipline slips, not just where you lose money. It works **offline**: no online account, no cloud, nothing leaves your computer.
@@ -101,19 +101,19 @@ The price of Zobou goes up in steps, based on the number of licenses sold:
 
 | Licenses sold | Price |
 |---|---|
-| 1 to 10 | **$30** (launch price) |
-| 11 to 20 | $50 |
-| 21 to 30 | $70 |
-| … | +$20 after every 10 sales |
-| from the 231st | **$490** (final price) |
+| 1 to 100 | **$32** (launch price) |
+| 101 to 200 | $52 |
+| 201 to 300 | $72 |
+| … | +$20 after every 100 sales |
+| from the 801st | **$192** (final price) |
 
 - The price that applies is the one in force **on the day you order**.
 - Once you have bought a license, **it never changes**: no extra fee, and your version stays usable forever.
-- The current price is always shown at the top of this page.
+- The current price is always shown at the top of the [Zobou website](https://zobou-mcko.kennhosting.app/en/).
 
 ## Purchase and contact
 
-- **Order, questions, support:** [benjaminnkoa47@gmail.com](mailto:benjaminnkoa47@gmail.com) · WhatsApp: [+237 658 078 847](https://wa.me/237658078847)
+- **Order, questions, support:** [benjaminnkoa47@gmail.com](mailto:benjaminnkoa47@gmail.com) · WhatsApp: [+237 672 270 193](https://wa.me/237672270193)
 - **Payment:** Mobile Money (MTN MoMo, Orange Money), crypto (Bitcoin BTC, TRON TRX) for customers outside Cameroon
 
 ## Disclaimer

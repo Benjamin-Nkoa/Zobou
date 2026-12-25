@@ -6,8 +6,8 @@
 
 ---
 
-> **Prix actuel : 30 $ (prix de lancement), paiement unique.** Pas d'abonnement. **12 mois de mises à jour inclus.**
-> Le prix augmente de 20 $ après chaque tranche de 10 ventes, jusqu'à 490 $ : [voir la tarification](#tarification).
+> **Prix de lancement : 32 $, paiement unique.** Pas d'abonnement. **12 mois de mises à jour inclus.**
+> Le prix augmente de 20 $ après chaque tranche de 100 ventes, jusqu'à 192 $ : [voir le prix actuel sur le site](https://zobou-mcko.kennhosting.app/).
 > Paiement par **Mobile Money** (MTN MoMo, Orange Money) ou par **crypto** (BTC, TRON) → [Commander](mailto:benjaminnkoa47@gmail.com)
 
 Zobou est un journal de trading pour Windows. Il enregistre tes trades, **applique tes règles de risque à ta place** et te montre où tu perds de la discipline, pas seulement où tu perds de l'argent. Il fonctionne **hors ligne** : pas de compte en ligne, pas de cloud, rien ne quitte ton ordinateur.
@@ -99,19 +99,19 @@ Le prix de Zobou augmente par paliers, selon le nombre de licences vendues :
 
 | Licences vendues | Prix |
 |---|---|
-| 1 à 10 | **30 $** (prix de lancement) |
-| 11 à 20 | 50 $ |
-| 21 à 30 | 70 $ |
-| … | +20 $ après chaque tranche de 10 ventes |
-| à partir de la 231ᵉ | **490 $** (prix final) |
+| 1 à 100 | **32 $** (prix de lancement) |
+| 101 à 200 | 52 $ |
+| 201 à 300 | 72 $ |
+| … | +20 $ après chaque tranche de 100 ventes |
+| à partir de la 801ᵉ | **192 $** (prix final) |
 
 - Le prix qui s'applique est celui en vigueur **le jour de ta commande**.
 - Une fois ta licence achetée, **elle ne change jamais** : pas de supplément, et ta version reste utilisable pour toujours.
-- Le prix actuel est toujours indiqué en haut de cette page.
+- Le prix actuel est toujours indiqué en haut du [site de Zobou](https://zobou-mcko.kennhosting.app/).
 
 ## Achat et contact
 
-- **Commander, questions, support :** [benjaminnkoa47@gmail.com](mailto:benjaminnkoa47@gmail.com) · WhatsApp : [+237 658 078 847](https://wa.me/237658078847)
+- **Commander, questions, support :** [benjaminnkoa47@gmail.com](mailto:benjaminnkoa47@gmail.com) · WhatsApp : [+237 672 270 193](https://wa.me/237672270193)
 - **Moyens de paiement :** Mobile Money (MTN MoMo, Orange Money), crypto (Bitcoin BTC, TRON TRX) pour les clients hors Cameroun
 
 ## Avertissement
