@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr" data-page-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zobou Lab : analyse librement sur un graphique fiable</title>
+<meta name="description" content="Plateforme d&#x27;analyse graphique gratuite pour Windows, reliée à MetaTrader 5 : indicateurs, dessins et alertes sans limite, sur un graphique fidèle à ton broker.">
+<meta property="og:title" content="Zobou Lab : analyse librement sur un graphique fiable">
+<meta property="og:description" content="Plateforme d&#x27;analyse graphique gratuite pour Windows, reliée à MetaTrader 5 : indicateurs, dessins et alertes sans limite, sur un graphique fidèle à ton broker.">
+<link rel="canonical" href="https://zobou-mcko.kennhosting.app/lab.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zobou-mcko.kennhosting.app/lab.html">
+<meta property="og:image" content="https://zobou-mcko.kennhosting.app/screenshots/lab-analyse.png">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/zoboulab-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F1EA;--surface:#FBFAF6;--alt:#ECE7DB;--line:#DDD7CA;--line-hi:#C9C2B2;--text:#1C1C1E;--soft:#5E5A52;--muted:#5E5A52;--on-ink:#F4F1EA;--no:#B3261E;--nav-bg:rgba(244,241,234,.94);
+--display:'Newsreader',Georgia,'Times New Roman',serif;--body:'Inter','Segoe UI',system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#15140F;--surface:#1D1B16;--alt:#191812;--line:#37342B;--line-hi:#4A463B;--text:#F1EDE3;--soft:#A9A396;--muted:#A9A396;--on-ink:#15140F;--nav-bg:rgba(21,20,15,.94);color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--text);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{border-top:1px solid var(--line)}
+section.alt{background:var(--alt)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{letter-spacing:-.02em}
+h3{font-size:23px;line-height:1.2}
+p{margin:0}
+.sec-head h2{border-bottom:2px solid var(--text);padding-bottom:10px}
+.label,.tier{font:600 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:19px;color:var(--soft);max-width:680px}
+.lead strong{color:var(--text);font-weight:600}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:17px;padding:14px 28px;border-radius:999px;background:var(--text);color:var(--on-ink);border:1px solid var(--text);text-align:center;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--soft);border-color:var(--soft);color:var(--on-ink)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--text);font-weight:500}
+.btn.ghost:hover{background:var(--alt);color:var(--text);border-color:var(--text)}
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-family:var(--display);font-weight:600;font-size:25px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px;border-radius:8px;box-shadow:0 0 0 1px var(--line-hi)}
+.nav-links{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--text)}
+.lang-switch{display:flex;border:1px solid var(--line-hi);border-radius:999px;overflow:hidden}
+.lang-btn{font:600 12px var(--body);letter-spacing:.08em;padding:7px 13px;background:transparent;color:var(--muted);border:0;cursor:pointer}
+.lang-btn.active{background:var(--text);color:var(--on-ink)}
+.lang-btn:not(.active):hover{color:var(--text)}
+.price-note{border:1px solid var(--line);border-left:3px solid var(--text);background:var(--surface);border-radius:12px;padding:16px 22px;max-width:520px;color:var(--soft);font-size:16px;display:flex;flex-direction:column;gap:4px}
+.price-note .now{font-size:20px;color:var(--text)}
+.price-note strong{color:var(--text)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px 16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;list-style:none;margin:0 0 32px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--text);padding-top:16px;color:var(--soft);font-size:16px}
+.steps li::before{content:"ÉTAPE " counter(s);display:block;margin-bottom:8px;font:600 12px/1.3 var(--body);letter-spacing:.08em;color:var(--muted)}
+html[lang="en"] .steps li::before{content:"STEP " counter(s)}
+.steps li strong{color:var(--text)}
+code,.mono{font-family:var(--mono);font-size:.9em;background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+section{padding:80px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12}
+h1{font-size:clamp(42px,6.6vw,74px);line-height:1.03}
+.challenge-bar{display:block;background:var(--text);color:var(--on-ink);text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px}.challenge-bar:hover{background:var(--soft);color:var(--on-ink)}.challenge-bar:focus-visible{outline-offset:-4px;outline-color:var(--on-ink)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{padding:9px 18px;font-size:15px}
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:420px){.nav-cta{display:none}}
+#haut{padding:72px 0 56px;border-top:0}
+.hero-copy{max-width:800px;display:flex;flex-direction:column;gap:24px}
+.shot{border:1px solid var(--line-hi);border-radius:14px;overflow:hidden;background:var(--surface)}
+.hero-shot{margin-top:48px}
+.scroll-x{overflow-x:auto}.scroll-x>div{min-width:760px}
+.video-grid{display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-top:8px}.video-grid>*{min-width:0}
+.video-copy{flex:1 1 100%;max-width:760px;display:flex;flex-direction:column;gap:16px}.video-copy p{color:var(--soft)}
+.player{flex:1 1 100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line-hi);background:#000}.player iframe{display:block;width:100%;height:100%;border:0}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:40px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--line-hi) transparent;outline-offset:4px}
+.slide{flex:0 0 min(88%,900px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.frame{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line-hi);border-radius:14px;overflow:hidden}.frame img{width:100%;height:100%;object-fit:contain}
+figcaption{color:var(--text);font-size:17px;font-weight:500;line-height:1.45;max-width:62ch}
+.hero-cap{margin-top:14px}
+.car-ctl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.car-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-hi);background:transparent;color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.car-btn:hover:not(:disabled){border-color:var(--text);background:var(--alt)}.car-btn:disabled{opacity:.35;cursor:default}
+#count{color:var(--muted);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--soft);font-size:16px}.card ul li::marker{color:var(--text)}
+.notes{display:flex;flex-direction:column;gap:18px;max-width:820px;color:var(--soft);font-size:16px}.notes strong{color:var(--text)}
+.quote{border-left:3px solid var(--line-hi);padding-left:16px;color:var(--muted)}
+.price-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.price-grid>*{min-width:0}
+.price-card{flex:1 1 340px;background:var(--surface);border:2px solid var(--text);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.price-card .big{font-family:var(--display);font-weight:600;font-size:76px;line-height:1;letter-spacing:-.02em}
+.price-card .big small{font-family:var(--body);font-weight:400;font-size:16px;color:var(--muted);letter-spacing:0;margin-left:8px}
+.price-side{flex:1 1 360px;display:flex;flex-direction:column;gap:24px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{text-align:left;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--text)}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+.bullets{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft);font-size:16px}.bullets li::marker{color:var(--text)}
+.contact-list{display:flex;flex-direction:column;gap:12px;color:var(--soft);font-size:17px;overflow-wrap:anywhere}.contact-list strong{color:var(--text)}
+@media(max-width:560px){section{padding:56px 0}.price-card .big{font-size:58px}.card{padding:22px}}
+#faq details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+#faq summary{cursor:pointer;font-weight:600}
+a.lang-btn{text-decoration:none;display:inline-block}
+</style>
+<style>
+button.lang-btn{font-family:var(--body)}
+.lab-fig{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}.lab-fig .shot{display:block}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;margin-top:64px}.sec-head+.feat,.wrap>.feat:first-child{margin-top:0}
+.feat-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(min-width:960px){.feat{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}.feat.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.feat.rev .feat-txt{order:2}}
+.dl-count{font-size:17px;margin-top:8px}.dl-count strong{font-family:var(--display,inherit);font-size:26px}
+.feat.solo{grid-template-columns:minmax(0,1fr)}.feat.solo .feat-txt{max-width:720px}
+.lab-fig .shot img{width:100%}
+.lab-fig.wide{margin-bottom:32px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:start}
+.split>div{min-width:0}.split .steps{grid-template-columns:1fr}
+.dl-info{font-size:15px;color:var(--muted);margin-top:-8px}
+.big-list{list-style:none;margin:0 0 8px;padding:0}.big-list li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}.big-list h3{font-size:clamp(26px,3.4vw,36px)}.big-list p{color:var(--soft)}
+.fine{font-size:14px;color:var(--muted);margin:12px 0 32px;max-width:820px}
+.cmp th,.cmp td{text-align:left;padding:12px 10px 12px 0;vertical-align:top}.cmp td:last-child{text-align:left;font-weight:600}.cmp th:last-child{text-align:left}
+.warn{border:2px solid var(--no);border-radius:16px;padding:24px;max-width:820px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="wrap">
+<a class="brand js-home" href="./"><img src="assets/zoboulab-logo.png" width="36" height="36" alt="">Zobou Lab</a>
+<ul class="nav-links">
+<li><a href="#liberte" data-fr="Liberté" data-en="Freedom">Liberté</a></li>
+<li><a href="#backtest" data-fr="Backtest" data-en="Backtest">Backtest</a></li>
+<li><a href="#fiabilite" data-fr="Fiabilité" data-en="Reliability">Fiabilité</a></li>
+<li><a href="#journal" data-fr="Avec Zobou" data-en="With Zobou">Avec Zobou</a></li>
+<li><a href="#faq" data-fr="Questions" data-en="Questions">Questions</a></li>
+<li><a class="js-home" href="./" data-fr="Journal Zobou" data-en="Zobou journal">Journal Zobou</a></li>
+</ul>
+<div class="nav-right">
+<div class="lang-switch" role="group" aria-label="Langue / Language"><button class="lang-btn active" data-set-lang="fr" type="button">FR</button><button class="lang-btn" data-set-lang="en" type="button">EN</button></div>
+<a class="btn nav-cta js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Analyser librement" data-en="Analyse freely">Analyser librement</a>
+</div>
+</div>
+</nav>
+<section id="haut"><div class="wrap"><div class="hero-copy"><p class="label" data-fr="Plateforme d&#x27;analyse graphique gratuite pour Windows" data-en="Free charting platform for Windows">Plateforme d'analyse graphique gratuite pour Windows</p><h1 data-fr="Analyse librement sur un graphique fiable" data-en="Analyse freely on a chart you can trust">Analyse librement sur un graphique fiable</h1><p class="lead" data-fr="&lt;strong&gt;Indicateurs, dessins et alertes sans limite&lt;/strong&gt;. Backtest sur &lt;strong&gt;tout l&#x27;historique de ton broker&lt;/strong&gt;. Analyse sur un graphique &lt;strong&gt;fidèle à ton broker&lt;/strong&gt;." data-en="&lt;strong&gt;Unlimited indicators, drawings and alerts&lt;/strong&gt;. Backtests on &lt;strong&gt;your broker&#x27;s whole history&lt;/strong&gt;. Analyse on a chart &lt;strong&gt;true to your broker&lt;/strong&gt;."><strong>Indicateurs, dessins et alertes sans limite</strong>. Backtest sur <strong>tout l'historique de ton broker</strong>. Analyse sur un graphique <strong>fidèle à ton broker</strong>.</p><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Analyser librement" data-en="Analyse freely">Analyser librement</a></div><p class="dl-info js-dl-info" aria-live="polite" data-fr="Télécharge Zobou Lab gratuitement. Fonctionne avec MetaTrader 5." data-en="Download Zobou Lab for free. Works with MetaTrader 5.">Télécharge Zobou Lab gratuitement. Fonctionne avec MetaTrader 5.</p><p class="dl-count js-count" hidden></p></div><figure class="lab-fig hero-shot"><a class="shot" href="screenshots/lab-analyse.png" target="_blank" rel="noopener"><img src="screenshots/lab-analyse.png" width="846" height="639" alt="Graphique EURUSD avec deux moyennes mobiles, le volume et un niveau tracé" data-fr-alt="Graphique EURUSD avec deux moyennes mobiles, le volume et un niveau tracé" data-en-alt="EURUSD chart with two moving averages, volume and a drawn level"></a><figcaption data-fr="Garde tout ton raisonnement sur un seul graphique. (Données de démonstration.)" data-en="Keep your whole reasoning on a single chart. (Demo data.)">Garde tout ton raisonnement sur un seul graphique. (Données de démonstration.)</figcaption></figure></div></section>
+<section id="liberte" class="alt"><div class="wrap"><div class="sec-head"><h2 data-fr="Va au bout de ton idée" data-en="Follow your idea all the way">Va au bout de ton idée</h2><p class="lead" data-fr="Aucun compteur ne t&#x27;arrête au milieu d&#x27;une analyse." data-en="No counter stops you halfway through an analysis.">Aucun compteur ne t'arrête au milieu d'une analyse.</p></div><div class="feat solo"><div class="feat-txt"><h3 data-fr="Indicateurs et dessins illimités" data-en="Unlimited indicators and drawings">Indicateurs et dessins illimités</h3><p class="lead" data-fr="Ne retire plus un indicateur pour faire de la place à un autre." data-en="Never remove an indicator again to make room for another.">Ne retire plus un indicateur pour faire de la place à un autre.</p><ul class="bullets"><li data-fr="Croise toutes les confirmations dont ta stratégie a besoin." data-en="Combine all the confirmations your strategy needs.">Croise toutes les confirmations dont ta stratégie a besoin.</li><li data-fr="Trace chaque zone, chaque niveau, chaque scénario : ton travail d&#x27;hier reste là." data-en="Draw every zone, level and scenario: yesterday&#x27;s work stays there.">Trace chaque zone, chaque niveau, chaque scénario : ton travail d'hier reste là.</li><li data-fr="Suis plusieurs actifs côte à côte, chacun dans sa fenêtre." data-en="Follow several symbols side by side, each in its own window.">Suis plusieurs actifs côte à côte, chacun dans sa fenêtre.</li></ul><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Tracer sans compter" data-en="Draw without counting">Tracer sans compter</a></div></div></div><div class="feat rev"><div class="feat-txt"><h3 data-fr="Des alertes sur toutes tes vraies opportunités" data-en="Alerts on all your real opportunities">Des alertes sur toutes tes vraies opportunités</h3><p class="lead" data-fr="Laisse le marché venir à toi au lieu de le surveiller toute la journée." data-en="Let the market come to you instead of watching it all day.">Laisse le marché venir à toi au lieu de le surveiller toute la journée.</p><ul class="bullets"><li data-fr="Place toutes les alertes dont tu as besoin : un prix, une ligne, une zone." data-en="Set all the alerts you need: a price, a line, a zone.">Place toutes les alertes dont tu as besoin : un prix, une ligne, une zone.</li><li data-fr="Reçois-les sur Telegram quand tu es loin de l&#x27;écran." data-en="Get them on Telegram when you are away.">Reçois-les sur Telegram quand tu es loin de l'écran.</li><li data-fr="Garde ton PC allumé, avec MT5 et Zobou Lab ouverts : c&#x27;est ce qui les fait sonner." data-en="Keep your PC on with MT5 and Zobou Lab running: that is what makes them fire.">Garde ton PC allumé, avec MT5 et Zobou Lab ouverts : c'est ce qui les fait sonner.</li></ul><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Surveiller mes niveaux" data-en="Watch my levels">Surveiller mes niveaux</a></div></div><figure class="lab-fig "><a class="shot" href="screenshots/lab-alertes.png" target="_blank" rel="noopener"><img src="screenshots/lab-alertes.png" width="449" height="416" alt="Liste des alertes et cloches sur les lignes et la zone du graphique" data-fr-alt="Liste des alertes et cloches sur les lignes et la zone du graphique" data-en-alt="Alert list and bells on the chart lines and zone"></a><figcaption data-fr="Ne rate plus ton niveau. (Données de démonstration.)" data-en="Stop missing your level. (Demo data.)">Ne rate plus ton niveau. (Données de démonstration.)</figcaption></figure></div><div class="feat " id="backtest"><div class="feat-txt"><h3 data-fr="Backtest sans limite de bougies" data-en="Backtest with no candle limit">Backtest sans limite de bougies</h3><p class="lead" data-fr="Éprouve ta stratégie avant d&#x27;y risquer ton argent." data-en="Put your strategy to the test before risking money on it.">Éprouve ta stratégie avant d'y risquer ton argent.</p><ul class="bullets"><li data-fr="Rejoue en minutes et en heures, aussi loin que l&#x27;historique de ton broker." data-en="Replay on minutes and hours, as far back as your broker&#x27;s history.">Rejoue en minutes et en heures, aussi loin que l'historique de ton broker.</li><li data-fr="Reprends un autre jour là où tu t&#x27;es arrêté : ta session est enregistrée." data-en="Resume another day where you left off: your session is saved.">Reprends un autre jour là où tu t'es arrêté : ta session est enregistrée.</li><li data-fr="Sache si ta stratégie gagne : les performances se calculent toutes seules." data-en="Know whether your strategy wins: performance is calculated for you.">Sache si ta stratégie gagne : les performances se calculent toutes seules.</li></ul><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Tester ma stratégie" data-en="Test my strategy">Tester ma stratégie</a></div></div><figure class="lab-fig "><a class="shot" href="screenshots/lab-backtest.png" target="_blank" rel="noopener"><img src="screenshots/lab-backtest.png" width="1074" height="625" alt="Rejeu et panneau Performances : R total, taux de réussite, courbe des R, drawdown" data-fr-alt="Rejeu et panneau Performances : R total, taux de réussite, courbe des R, drawdown" data-en-alt="Replay and Performance panel: total R, win rate, R curve, drawdown"></a><figcaption data-fr="Juge ta stratégie sur des chiffres, pas sur des souvenirs. (Données de démonstration.)" data-en="Judge your strategy on numbers, not memories. (Demo data.)">Juge ta stratégie sur des chiffres, pas sur des souvenirs. (Données de démonstration.)</figcaption></figure></div></div></section>
+<section id="fiabilite"><div class="wrap"><div class="feat "><div class="feat-txt"><h2 data-fr="Le niveau que tu analyses est celui que tu trades" data-en="The level you analyse is the level you trade">Le niveau que tu analyses est celui que tu trades</h2><p class="lead" data-fr="Analyser sur un flux et entrer sur un autre peut fausser un SL, un ratio, parfois toute l&#x27;analyse." data-en="Analysing on one feed and entering on another can distort a stop loss, a ratio, sometimes the whole analysis.">Analyser sur un flux et entrer sur un autre peut fausser un SL, un ratio, parfois toute l'analyse.</p><ul class="bullets"><li data-fr="Travaille sur un graphique fidèle à ton broker." data-en="Work on a chart true to your broker.">Travaille sur un graphique fidèle à ton broker.</li><li data-fr="Même serveur, même heure, mêmes Bid, Ask et spread." data-en="Same server, same time, same Bid, Ask and spread.">Même serveur, même heure, mêmes Bid, Ask et spread.</li><li data-fr="Retrouve tes positions et tes ordres MT5 directement sur le graphique." data-en="See your MT5 positions and orders right on the chart.">Retrouve tes positions et tes ordres MT5 directement sur le graphique.</li></ul><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Analyser mes vrais prix" data-en="Analyse my real prices">Analyser mes vrais prix</a></div></div><figure class="lab-fig "><a class="shot" href="screenshots/lab-mt5.png" target="_blank" rel="noopener"><img src="screenshots/lab-mt5.png" width="984" height="611" alt="Positions du compte MT5 affichées sur le graphique" data-fr-alt="Positions du compte MT5 affichées sur le graphique" data-en-alt="MT5 account positions shown on the chart"></a><figcaption data-fr="Décide sur les prix de ton broker. (Données de démonstration.)" data-en="Decide on your broker&#x27;s prices. (Demo data.)">Décide sur les prix de ton broker. (Données de démonstration.)</figcaption></figure></div><p class="fine" data-fr="Zobou Lab fonctionne avec &lt;strong&gt;MetaTrader 5 uniquement&lt;/strong&gt;. MetaTrader 4 n&#x27;est pas pris en charge." data-en="Zobou Lab works with &lt;strong&gt;MetaTrader 5 only&lt;/strong&gt;. MetaTrader 4 is not supported.">Zobou Lab fonctionne avec <strong>MetaTrader 5 uniquement</strong>. MetaTrader 4 n'est pas pris en charge.</p></div></section>
+<section id="lot" class="alt"><div class="wrap"><div class="feat rev"><div class="feat-txt"><h2 data-fr="Et au moment d&#x27;entrer, ton lot est prêt" data-en="And when it is time to enter, your lot size is ready">Et au moment d'entrer, ton lot est prêt</h2><p class="lead" data-fr="Choisis ton risque en %, pose l&#x27;outil long ou short : le lot se calcule." data-en="Choose your risk in %, place the long or short tool: the lot size is calculated.">Choisis ton risque en %, pose l'outil long ou short : le lot se calcule.</p><ul class="bullets"><li data-fr="Déplace ton stop loss, le lot suit." data-en="Move your stop loss and the lot size follows.">Déplace ton stop loss, le lot suit.</li><li data-fr="Copie-le dans MT5 en un clic." data-en="Copy it into MT5 in one click.">Copie-le dans MT5 en un clic.</li></ul><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Entrer avec le bon lot" data-en="Enter with the right lot size">Entrer avec le bon lot</a></div></div><figure class="lab-fig "><a class="shot" href="screenshots/lab-lot.png" target="_blank" rel="noopener"><img src="screenshots/lab-lot.png" width="840" height="840" alt="Position longue placée, risque de 1 % et lot calculé" data-fr-alt="Position longue placée, risque de 1 % et lot calculé" data-en-alt="Long position placed, 1% risk and calculated lot size"></a><figcaption data-fr="Risque ce que tu as décidé. (Données de démonstration.)" data-en="Risk what you decided. (Demo data.)">Risque ce que tu as décidé. (Données de démonstration.)</figcaption></figure></div></div></section>
+<section id="journal"><div class="wrap"><div class="sec-head"><h2 data-fr="Prends position sans quitter ton analyse, ni ton plan" data-en="Take your trade without leaving your analysis or your plan">Prends position sans quitter ton analyse, ni ton plan</h2><p class="lead" data-fr="Relie ton journal Zobou à la plateforme Zobou Lab pour valider ton plan sans quitter le graphique des yeux." data-en="Link your Zobou journal to the Zobou Lab platform and validate your plan without taking your eyes off the chart.">Relie ton journal Zobou à la plateforme Zobou Lab pour valider ton plan sans quitter le graphique des yeux.</p></div><figure class="lab-fig wide"><a class="shot" href="screenshots/lab-checklist.png" target="_blank" rel="noopener"><img src="screenshots/lab-checklist.png" width="1260" height="1026" alt="Check-list du setup validée à côté du graphique, avec le bouton Buy stop" data-fr-alt="Check-list du setup validée à côté du graphique, avec le bouton Buy stop" data-en-alt="Setup checklist validated next to the chart, with the Buy stop button"></a><figcaption data-fr="Valide ton plan et entre, le graphique sous les yeux. (Données de démonstration.)" data-en="Validate your plan and enter, with the chart in front of you. (Demo data.)">Valide ton plan et entre, le graphique sous les yeux. (Données de démonstration.)</figcaption></figure><ol class="steps"><li data-fr="&lt;strong&gt;Tu vérifies ton plan&lt;/strong&gt; : la check-list de ton setup s&#x27;ouvre à côté du graphique." data-en="&lt;strong&gt;You check your plan&lt;/strong&gt;: your setup&#x27;s checklist opens next to the chart."><strong>Tu vérifies ton plan</strong> : la check-list de ton setup s'ouvre à côté du graphique.</li><li data-fr="&lt;strong&gt;Tu vois le verdict&lt;/strong&gt; avant d&#x27;entrer : conforme, ou écart." data-en="&lt;strong&gt;You see the verdict&lt;/strong&gt; before entering: compliant, or a deviation."><strong>Tu vois le verdict</strong> avant d'entrer : conforme, ou écart.</li><li data-fr="&lt;strong&gt;Tu prends position&lt;/strong&gt; d&#x27;un clic : Buy, Sell, limit ou stop." data-en="&lt;strong&gt;You take the trade&lt;/strong&gt; in one click: Buy, Sell, limit or stop."><strong>Tu prends position</strong> d'un clic : Buy, Sell, limit ou stop.</li><li data-fr="&lt;strong&gt;Tu n&#x27;as rien à recopier&lt;/strong&gt; : le trade est inscrit dans ton journal, avec sa capture d&#x27;écran." data-en="&lt;strong&gt;Nothing to copy over&lt;/strong&gt;: the trade is logged in your journal, with its screenshot."><strong>Tu n'as rien à recopier</strong> : le trade est inscrit dans ton journal, avec sa capture d'écran.</li></ol><div class="warn" role="note"><h3 data-fr="Protège ton compte avant d&#x27;activer le trading" data-en="Protect your account before enabling trading">Protège ton compte avant d'activer le trading</h3><p data-fr="Le trading depuis Zobou Lab est désactivé par défaut et s&#x27;active dans les paramètres, compte par compte. Ton broker ou ta prop firm peut considérer ces ordres comme de l&#x27;&lt;strong&gt;algo trading&lt;/strong&gt;. Demande-lui si c&#x27;est autorisé avant de l&#x27;activer, pour éviter une suspension de compte." data-en="Trading from Zobou Lab is off by default and is enabled in the settings, account by account. Your broker or prop firm may treat these orders as &lt;strong&gt;algo trading&lt;/strong&gt;. Ask whether it is allowed before enabling it, to avoid an account suspension.">Le trading depuis Zobou Lab est désactivé par défaut et s'active dans les paramètres, compte par compte. Ton broker ou ta prop firm peut considérer ces ordres comme de l'<strong>algo trading</strong>. Demande-lui si c'est autorisé avant de l'activer, pour éviter une suspension de compte.</p></div><div class="price-note"><p data-fr="&lt;strong&gt;Zobou Lab est gratuit. Le journal Zobou est payant&lt;/strong&gt;, en un seul paiement." data-en="&lt;strong&gt;Zobou Lab is free. The Zobou journal is paid&lt;/strong&gt;, once."><strong>Zobou Lab est gratuit. Le journal Zobou est payant</strong>, en un seul paiement.</p><p class="now" data-fr="Journal Zobou : &lt;strong&gt;{p}&lt;/strong&gt;{launch}" data-en="Zobou journal: &lt;strong&gt;{p}&lt;/strong&gt;{launch}">Journal Zobou : paiement unique</p><p data-fr="L&#x27;ouverture de position ne fonctionne pas sans le journal. Tu pourras toujours copier le lot calculé pour ouvrir le trade sur MT5." data-en="Opening trades does not work without the journal. You can still copy the calculated lot size and open the trade in MT5.">L'ouverture de position ne fonctionne pas sans le journal. Tu pourras toujours copier le lot calculé pour ouvrir le trade sur MT5.</p></div><div class="cta-row" style="margin-top:24px"><a class="btn js-order" href="commander.html" data-fr="Respecter mon plan" data-en="Stick to my plan">Respecter mon plan</a><a class="btn ghost js-home" href="./" data-fr="Découvrir Zobou" data-en="Discover Zobou">Découvrir Zobou</a></div></div></section>
+<section id="installer" class="alt"><div class="wrap"><div class="sec-head"><h2 data-fr="Ton premier graphique en quelques minutes" data-en="Your first chart in minutes">Ton premier graphique en quelques minutes</h2></div><ol class="steps"><li data-fr="&lt;strong&gt;Tu installes&lt;/strong&gt; Zobou Lab sur ton PC." data-en="&lt;strong&gt;You install&lt;/strong&gt; Zobou Lab on your PC."><strong>Tu installes</strong> Zobou Lab sur ton PC.</li><li data-fr="&lt;strong&gt;Tu ouvres MetaTrader 5&lt;/strong&gt; et tu te connectes à ton compte." data-en="&lt;strong&gt;You open MetaTrader 5&lt;/strong&gt; and log in to your account."><strong>Tu ouvres MetaTrader 5</strong> et tu te connectes à ton compte.</li><li data-fr="&lt;strong&gt;Tu lances Zobou Lab&lt;/strong&gt; : tes graphiques s&#x27;ouvrent dans ton navigateur." data-en="&lt;strong&gt;You launch Zobou Lab&lt;/strong&gt;: your charts open in your browser."><strong>Tu lances Zobou Lab</strong> : tes graphiques s'ouvrent dans ton navigateur.</li></ol><div class="notes"><p data-fr="&lt;strong&gt;Configuration requise :&lt;/strong&gt; Windows 10 ou 11 (64 bits) et MetaTrader 5." data-en="&lt;strong&gt;Requirements:&lt;/strong&gt; Windows 10 or 11 (64-bit) and MetaTrader 5."><strong>Configuration requise :</strong> Windows 10 ou 11 (64 bits) et MetaTrader 5.</p><p data-fr="&lt;strong&gt;Si Windows affiche « Windows a protégé votre ordinateur » :&lt;/strong&gt; l&#x27;installateur n&#x27;est pas encore signé. Télécharge-le uniquement depuis cette page, puis clique sur « Informations complémentaires » et « Exécuter quand même »." data-en="&lt;strong&gt;If Windows says “Windows protected your PC”:&lt;/strong&gt; the installer is not signed yet. Only download it from this page, then click “More info” and “Run anyway”."><strong>Si Windows affiche « Windows a protégé votre ordinateur » :</strong> l'installateur n'est pas encore signé. Télécharge-le uniquement depuis cette page, puis clique sur « Informations complémentaires » et « Exécuter quand même ».</p></div><div class="cta-row" style="margin-top:28px"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Ouvrir mon premier graphique" data-en="Open my first chart">Ouvrir mon premier graphique</a></div><p class="dl-count js-count" hidden></p></div></section>
+<section id="faq"><div class="wrap"><div class="sec-head"><h2 data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</h2></div><details><summary data-fr="Est-il vraiment gratuit ?" data-en="Is it really free?">Est-il vraiment gratuit ?</summary><p data-fr="Oui, la plateforme d&#x27;analyse est gratuite. Le journal Zobou, lui, est payant." data-en="Yes, the charting platform is free. The Zobou journal is paid.">Oui, la plateforme d'analyse est gratuite. Le journal Zobou, lui, est payant.</p></details><details><summary data-fr="Puis-je prendre position sans le journal Zobou ?" data-en="Can I open trades without the Zobou journal?">Puis-je prendre position sans le journal Zobou ?</summary><p data-fr="Non. Sans le journal, tu analyses, tu calcules ton lot et tu copies les valeurs dans MT5." data-en="No. Without the journal, you analyse, calculate your lot size and copy the values into MT5.">Non. Sans le journal, tu analyses, tu calcules ton lot et tu copies les valeurs dans MT5.</p></details><details><summary data-fr="Fonctionne-t-il avec MetaTrader 4 ?" data-en="Does it work with MetaTrader 4?">Fonctionne-t-il avec MetaTrader 4 ?</summary><p data-fr="Non. Seul MetaTrader 5 est pris en charge." data-en="No. Only MetaTrader 5 is supported.">Non. Seul MetaTrader 5 est pris en charge.</p></details><details><summary data-fr="Et avec ma prop firm ?" data-en="What about my prop firm?">Et avec ma prop firm ?</summary><p data-fr="Zobou Lab lit le compte ouvert dans ton MT5. C&#x27;est un programme tiers relié à ton terminal : vérifie le règlement de ta prop firm, surtout avant d&#x27;activer le trading." data-en="Zobou Lab reads the account open in your MT5. It is third-party software connected to your terminal: check your prop firm&#x27;s rules, especially before enabling trading.">Zobou Lab lit le compte ouvert dans ton MT5. C'est un programme tiers relié à ton terminal : vérifie le règlement de ta prop firm, surtout avant d'activer le trading.</p></details><details><summary data-fr="Où vont mes analyses ?" data-en="Where do my analyses go?">Où vont mes analyses ?</summary><p data-fr="Tes dessins, alertes et sessions de rejeu restent enregistrés sur ton PC." data-en="Your drawings, alerts and replay sessions are saved on your PC.">Tes dessins, alertes et sessions de rejeu restent enregistrés sur ton PC.</p></details><details><summary data-fr="Zobou Lab calcule-t-il le lot ?" data-en="Does Zobou Lab calculate the lot size?">Zobou Lab calcule-t-il le lot ?</summary><p data-fr="Oui. Tu choisis le pourcentage à risquer, tu poses une position longue ou courte, et le lot est calculé." data-en="Yes. Choose the percentage to risk, place a long or short position, and the lot size is calculated.">Oui. Tu choisis le pourcentage à risquer, tu poses une position longue ou courte, et le lot est calculé.</p></details></div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><h2 data-fr="Laisse ton plan décider." data-en="Let your plan decide.">Laisse ton plan décider.</h2><p class="lead" data-fr="Commence par un graphique qui te laisse réfléchir, et qui montre les prix de ton broker." data-en="Start with a chart that lets you think, and shows your broker&#x27;s prices.">Commence par un graphique qui te laisse réfléchir, et qui montre les prix de ton broker.</p></div><div class="cta-row"><a class="btn js-dl" href="https://github.com/Benjamin-Nkoa/Zobou/releases" data-fr="Analyser librement" data-en="Analyse freely">Analyser librement</a><a class="btn ghost js-order" href="commander.html" data-fr="Respecter mon plan" data-en="Stick to my plan">Respecter mon plan</a></div></div></section>
+<footer><div class="wrap"><p data-fr="&lt;strong&gt;Avertissement :&lt;/strong&gt; Zobou Lab est un outil d&#x27;analyse. Il ne donne aucun conseil en investissement et ne garantit aucun résultat. Le trading comporte un risque de perte en capital." data-en="&lt;strong&gt;Disclaimer:&lt;/strong&gt; Zobou Lab is an analysis tool. It does not provide investment advice and does not guarantee any result. Trading involves a risk of capital loss."><strong>Avertissement :</strong> Zobou Lab est un outil d'analyse. Il ne donne aucun conseil en investissement et ne garantit aucun résultat. Le trading comporte un risque de perte en capital.</p><p data-fr="Zobou Lab n&#x27;est pas affilié à MetaQuotes. MetaTrader est une marque de son propriétaire." data-en="Zobou Lab is not affiliated with MetaQuotes. MetaTrader is a trademark of its owner.">Zobou Lab n'est pas affilié à MetaQuotes. MetaTrader est une marque de son propriétaire.</p><p data-fr="© Benjamin Nkoa (Finova Capital)" data-en="© Benjamin Nkoa (Finova Capital)">© Benjamin Nkoa (Finova Capital)</p></div></footer>
+<script>
+var CFG = null, LANG = "fr", TOTAL = 0, REL = null;   // REL : installateur trouvé, false si aucun
+var API = "https://api.github.com/repos/Benjamin-Nkoa/Zobou/releases?per_page=100";
+var TITLES = {fr: "Zobou Lab : analyse librement sur un graphique fiable", en: "Zobou Lab: analyse freely on a chart you can trust"};
+// Le nom change à chaque version : ZobouLab_Setup_3.0.0.exe, ZobouLab_Setup_3.1.0.exe…
+var NAME = /^zobou[ ._-]?lab.*?(\d+(?:\.\d+)*)\.exe$/i;
+function newer(a, b) {
+  a = a.split("."); b = b.split(".");
+  for (var i = 0; i < Math.max(a.length, b.length); i++) { var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d > 0; }
+  return false;
+}
+function pick(releases) {
+  var best = null;
+  releases.forEach(function (r) {
+    if (r.draft || r.prerelease) return;
+    (r.assets || []).forEach(function (f) {
+      var m = f.name.match(NAME);
+      if (m && (!best || newer(m[1], best.v))) best = {v: m[1], url: f.browser_download_url, size: f.size};
+    });
+  });
+  return best;
+}
+// Total réel, toutes versions confondues (compteur de GitHub)
+function total(releases) {
+  var n = 0;
+  releases.forEach(function (r) {
+    if (r.draft) return;
+    (r.assets || []).forEach(function (f) { if (NAME.test(f.name)) n += f.download_count || 0; });
+  });
+  return n;
+}
+function showCount() {
+  var fr = LANG === "fr", n = TOTAL.toLocaleString(fr ? "fr-FR" : "en-US");
+  document.querySelectorAll(".js-count").forEach(function (el) {
+    el.hidden = !TOTAL;
+    el.innerHTML = "<strong>" + n + "</strong> " + (fr ? "téléchargement" : "download") + (TOTAL > 1 ? "s" : "") + (fr ? " de Zobou Lab" : " of Zobou Lab");
+  });
+}
+function showDownload() {
+  showCount();
+  var fr = LANG === "fr", info = document.querySelector(".js-dl-info");
+  if (REL) {
+    document.querySelectorAll(".js-dl").forEach(function (a) { a.href = REL.url; });
+    info.textContent = (fr ? "Gratuit. Windows, version " : "Free. Windows, version ") + REL.v + ", " + Math.round(REL.size / 1048576) + (fr ? " Mo. Fonctionne avec MetaTrader 5." : " MB. Works with MetaTrader 5.");
+  } else if (REL === false) {
+    var wa = CFG ? CFG.contact.whatsapp : "237698639717";
+    document.querySelectorAll(".js-dl").forEach(function (a) {
+      a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(fr ? "Bonjour, je veux analyser librement avec Zobou Lab. Où télécharger l'installateur ?" : "Hello, I want to use Zobou Lab. Where can I download the installer?");
+    });
+    info.textContent = fr ? "Installateur bientôt en ligne. Le bouton t'ouvre WhatsApp pour le demander." : "Installer coming online soon. The button opens WhatsApp so you can ask for it.";
+  }
+}
+function setLang(lang) {
+  LANG = lang; document.documentElement.lang = lang; document.title = TITLES[lang];
+  var P = CFG && CFG.prix, tier = 0, price = "";
+  if (P) { tier = Math.floor(CFG.licences_vendues / P.ventes_par_palier); var v = Math.min(P.final, P.depart + P.increment * tier); price = lang === "fr" ? v + " $" : "$" + v; }
+  document.querySelectorAll("[data-fr]").forEach(function (el) {
+    var t = el.getAttribute("data-" + lang);
+    if (t.indexOf("{p}") > -1) {
+      if (!P) return;
+      t = t.split("{p}").join(price).split("{launch}").join(tier === 0 ? (lang === "fr" ? " (prix de lancement)" : " (launch price)") : "");
+    }
+    el.innerHTML = t;
+  });
+  document.querySelectorAll("[data-fr-alt]").forEach(function (i) { i.alt = i.getAttribute("data-" + lang + "-alt"); });
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    var on = b.getAttribute("data-set-lang") === lang; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
+  });
+  document.querySelectorAll(".js-order").forEach(function (a) { a.href = "commander.html?lang=" + lang; });
+  document.querySelectorAll(".js-home").forEach(function (a) { a.href = lang === "en" ? "en/" : "./?lang=fr"; });
+  showDownload();
+  try { localStorage.setItem("zobou-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang-btn").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang")); }); });
+(function () {
+  var l = "fr";
+  try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("zobou-lang") || "fr"; } catch (e) {}
+  setLang(l === "en" ? "en" : "fr");
+})();
+fetch("config.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (c) { CFG = c; setLang(LANG); }).catch(function () {});
+fetch(API).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (list) { TOTAL = total(list); REL = pick(list) || false; showDownload(); })
+  .catch(function () {});   // GitHub injoignable : les boutons gardent le lien vers la page des versions
+</script>
+</body>
+</html>

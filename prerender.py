@@ -112,8 +112,9 @@ page = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m[1
 page = page.replace(f'<link rel="canonical" href="{B}">', f'<link rel="canonical" href="{B}en/">')
 page = page.replace(f'<meta property="og:url" content="{B}">', f'<meta property="og:url" content="{B}en/">')
 # chemins relatifs depuis le dossier en/
-page = re.sub(r'\b(src|href)="(assets/|screenshots/|challenge\.html|commander\.html)', r'\1="../\2', page)
+page = re.sub(r'\b(src|href)="(assets/|screenshots/|challenge\.html|commander\.html|lab\.html)', r'\1="../\2', page)
 page = page.replace('href="../commander.html"', 'href="../commander.html?lang=en"')
+page = page.replace('href="../lab.html"', 'href="../lab.html?lang=en"')
 # boutons de langue
 def button(m):
     tag = re.sub(r'\shref="[^"]*"', ' href="../"' if 'data-set-lang="fr"' in m[0] else ' href="./"', m[0])
