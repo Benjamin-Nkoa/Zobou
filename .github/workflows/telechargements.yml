@@ -1,0 +1,40 @@
+name: Mettre à jour les téléchargements de Zobou Lab
+
+on:
+  release:
+    types: [published, edited, deleted]
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [telechargements.py, .github/workflows/telechargements.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+
+jobs:
+  telechargements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 telechargements.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          git add downloads.json lab.html
+          if git diff --cached --quiet; then
+            echo "Rien à changer"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Téléchargements de Zobou Lab mis à jour"
+            git push
+          fi
