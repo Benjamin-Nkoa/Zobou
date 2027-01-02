@@ -196,7 +196,7 @@ function showCount() {
   var fr = LANG === "fr", n = TOTAL.toLocaleString(fr ? "fr-FR" : "en-US");
   document.querySelectorAll(".js-count").forEach(function (el) {
     el.hidden = !TOTAL;
-    el.innerHTML = "<strong>" + n + "</strong> " + (fr ? "téléchargement" : "download") + (TOTAL > 1 ? "s" : "") + (fr ? " de Zobou Lab" : " of Zobou Lab");
+    el.innerHTML = (fr ? "Nombre de téléchargements : " : "Downloads: ") + "<strong>" + n + "</strong>";
   });
 }
 function showDownload() {
